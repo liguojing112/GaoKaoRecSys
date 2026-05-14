@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.gaokao.mapper.GaokaoScoreDistributionMapper">
+
+    <resultMap id="BaseResultMap" type="org.dromara.gaokao.domain.GaokaoScoreDistribution">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="year" column="year" jdbcType="INTEGER"/>
+            <result property="category" column="category" jdbcType="VARCHAR"/>
+            <result property="score" column="score" jdbcType="INTEGER"/>
+            <result property="bachelorCount" column="bachelor_count" jdbcType="INTEGER"/>
+            <result property="bachelorCumulative" column="bachelor_cumulative" jdbcType="INTEGER"/>
+            <result property="collegeCount" column="college_count" jdbcType="INTEGER"/>
+            <result property="collegeCumulative" column="college_cumulative" jdbcType="INTEGER"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, year, category, score, bachelor_count, bachelor_cumulative,
+        college_count, college_cumulative, remark, create_time, update_time
+    </sql>
+</mapper>

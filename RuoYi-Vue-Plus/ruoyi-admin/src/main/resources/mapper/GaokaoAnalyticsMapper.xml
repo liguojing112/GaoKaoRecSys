@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.gaokao.mapper.GaokaoAnalyticsMapper">
+
+    <resultMap id="AdmissionTrendResultMap" type="org.dromara.gaokao.domain.vo.AdmissionTrendVo">
+        <result property="universityCode" column="university_code"/>
+        <result property="universityName" column="university_name"/>
+        <result property="majorGroupCode" column="major_group_code"/>
+        <result property="year" column="year"/>
+        <result property="admissionScore" column="admission_score"/>
+        <result property="admissionRank" column="admission_rank"/>
+        <result property="avg3YearScore" column="avg_3year_score"/>
+        <result property="avg2YearScore" column="avg_2year_score"/>
+        <result property="scoreChange" column="score_change"/>
+        <result property="rankChange" column="rank_change"/>
+    </resultMap>
+
+    <resultMap id="VolunteerRecommendResultMap" type="org.dromara.gaokao.domain.vo.VolunteerRecommendVo">
+        <result property="universityCode" column="university_code"/>
+        <result property="universityName" column="university_name"/>
+        <result property="majorGroupCode" column="major_group_code"/>
+        <result property="majorName" column="major_name"/>
+        <result property="admissionScore" column="admission_score"/>
+        <result property="admissionRank" column="admission_rank"/>
+        <result property="scoreDiff" column="score_diff"/>
+        <result property="year" column="year"/>
+        <result property="level" column="level"/>
+        <result property="type" column="type"/>
+        <result property="province" column="province"/>
+        <result property="city" column="city"/>
+        <result property="is985" column="is_985"/>
+        <result property="is211" column="is_211"/>
+        <result property="isDoubleFirstClass" column="is_double_first_class"/>
+        <result property="isNationalFeature" column="is_national_feature"/>
+        <result property="subjectRequirement" column="subject_requirement"/>
+    </resultMap>
+
+    <select id="selectAdmissionTrend" resultMap="AdmissionTrendResultMap">
+        WITH yearly_data AS (
+            SELECT
+                ad.university_code,
+                ad.university_name,
+                <if test="majorGroupCode != null and majorGroupCode != ''">
+                    ad.major_group_code,
+                </if>
+                ad.year,
+                MIN(ad.min_score) as admission_score,
+                MIN(ad.min_ranking) as admission_rank
+            FROM gaokao_admission_data ad
+            WHERE ad.university_code = RIGHT(#{universityCode}, 5)
+            AND ad.category = #{category}
+            <if test="majorGroupCode != null and majorGroupCode != ''">
+                AND ad.major_group_code = #{majorGroupCode}
+            </if>
+            GROUP BY ad.university_code, ad.university_name, ad.year
+            <if test="majorGroupCode != null and majorGroupCode != ''">
+                , ad.major_group_code
+            </if>
+        ),
+        trend_data AS (
+            SELECT
+                y.*,
+                ROUND(AVG(y.admission_score) OVER (
+                    ORDER BY y.year ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+                ), 2) as avg_3year_score,
+                ROUND(AVG(y.admission_score) OVER (
+                    ORDER BY y.year ROWS BETWEEN 1 PRECEDING AND CURRENT ROW
+                ), 2) as avg_2year_score,
+                COUNT(*) OVER (
+                    ORDER BY y.year ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+                ) as year_count_3,
+                COUNT(*) OVER (
+                    ORDER BY y.year ROWS BETWEEN 1 PRECEDING AND CURRENT ROW
+                ) as year_count_2,
+                y.admission_score - LAG(y.admission_score, 1) OVER (ORDER BY y.year) as score_change,
+                y.admission_rank - LAG(y.admission_rank, 1) OVER (ORDER BY y.year) as rank_change
+            FROM yearly_data y
+        )
+        SELECT
+            university_code,
+            university_name,
+            <if test="majorGroupCode != null and majorGroupCode != ''">
+                major_group_code,
+            </if>
+            year,
+            admission_score,
+            admission_rank,
+            CASE WHEN year_count_3 >= 3 THEN avg_3year_score END as avg_3year_score,
+            CASE WHEN year_count_2 >= 2 THEN avg_2year_score END as avg_2year_score,
+            score_change,
+            rank_change
+        FROM trend_data
+        ORDER BY year DESC
+    </select>
+
+    <select id="selectVolunteerRecommend" resultMap="VolunteerRecommendResultMap">
+        WITH subject_info AS (
+            SELECT DISTINCT ON (year, university_code, major_group_code, category)
+                year, university_code, major_group_code, category,
+                subject_requirement,
+                major_name
+            FROM gaokao_major_group
+            WHERE major_name IS NOT NULL
+        ),
+        latest_data AS (
+            SELECT
+                ad.university_code,
+                ad.university_name,
+                ad.major_group_code,
+                si.major_name,
+                ad.min_score as admission_score,
+                ad.min_ranking as admission_rank,
+                ad.year,
+                ui.level,
+                ui.type,
+                ui.province,
+                ui.city,
+                ui.is_985,
+                ui.is_211,
+                ui.is_double_first_class,
+                CASE WHEN EXISTS (
+                    SELECT 1 FROM gaokao_major_group mg
+                    JOIN gaokao_featured_major fm2 ON mg.university_name = fm2.university_name
+                        AND mg.major_name = fm2.major_name
+                    WHERE mg.university_code = ad.university_code
+                    AND mg.major_group_code = ad.major_group_code
+                    AND mg.category = ad.category
+                    AND mg.year = ad.year
+                ) THEN true ELSE false END as is_national_feature,
+                si.subject_requirement,
+                ROW_NUMBER() OVER (
+                    PARTITION BY ad.university_code, ad.major_group_code, ad.category
+                    ORDER BY ad.year DESC
+                ) as rn
+            FROM gaokao_admission_data ad
+            LEFT JOIN gaokao_university_info ui ON RIGHT(ui.university_code, 5) = ad.university_code
+            LEFT JOIN subject_info si ON ad.year = si.year
+                AND ad.university_code = si.university_code
+                AND ad.major_group_code = si.major_group_code
+                AND ad.category = si.category
+            WHERE ad.category = #{category}
+            AND ad.batch = #{batch}
+            AND ad.min_score BETWEEN #{minScore} AND #{maxScore}
+            <if test="filterProvince != null and filterProvince != ''">
+                AND ui.province = #{filterProvince}
+            </if>
+            <if test="prefer985 != null and prefer985">
+                AND ui.is_985 = true
+            </if>
+            <if test="prefer211 != null and prefer211">
+                AND ui.is_211 = true
+            </if>
+            <if test="preferDoubleFirstClass != null and preferDoubleFirstClass">
+                AND ui.is_double_first_class = true
+            </if>
+            <if test="filter985Only != null and filter985Only">
+                AND ui.is_985 = true
+            </if>
+            <if test="filter211Only != null and filter211Only">
+                AND ui.is_211 = true
+            </if>
+        ),
+        scored_data AS (
+            SELECT
+                *,
+                #{userScore} - admission_score as score_diff
+            FROM latest_data
+            WHERE rn = 1
+        )
+        SELECT * FROM scored_data ORDER BY admission_score DESC
+    </select>
+
+    <select id="selectAdmissionStability" resultType="java.util.Map">
+        SELECT
+            university_code,
+            major_group_code,
+            category,
+            STDDEV(min_score) as score_stddev,
+            AVG(min_score) as avg_score,
+            COUNT(*) as year_count
+        FROM gaokao_admission_data
+        WHERE year >= #{year} - 2
+        AND category = #{category}
+        AND (university_code, major_group_code) IN (
+            <foreach collection="candidates" item="c" separator=",">
+                (#{c.universityCode}, #{c.majorGroupCode})
+            </foreach>
+        )
+        GROUP BY university_code, major_group_code, category
+    </select>
+
+    <select id="selectUniversityRanking" resultType="java.util.Map">
+        SELECT
+            ui.university_code,
+            ui.university_name,
+            ui.level,
+            ui.type,
+            ui.is_985,
+            ui.is_211,
+            ui.is_double_first_class,
+            AVG(ad.min_score) as avg_score,
+            MIN(ad.min_score) as min_score,
+            MAX(ad.min_score) as max_score,
+            COUNT(*) as record_count
+        FROM gaokao_university_info ui
+        INNER JOIN gaokao_admission_data ad ON RIGHT(ui.university_code, 5) = ad.university_code
+        WHERE ad.category = #{category}
+        AND ad.year = #{year}
+        AND ui.level = '本科'
+        AND ad.min_score IS NOT NULL
+        GROUP BY ui.university_code, ui.university_name, ui.level, ui.type,
+                 ui.is_985, ui.is_211, ui.is_double_first_class
+        ORDER BY avg_score DESC NULLS LAST
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectMajorHotspot" resultType="java.util.Map">
+        SELECT
+            ad.university_name,
+            ad.major_group_code,
+            COUNT(*) as apply_count,
+            AVG(ad.min_score) as avg_score,
+            AVG(ad.plan_count) as avg_plan
+        FROM gaokao_admission_data ad
+        WHERE ad.category = #{category}
+        AND ad.year = #{year}
+        GROUP BY ad.university_name, ad.major_group_code
+        ORDER BY apply_count DESC
+        LIMIT 50
+    </select>
+
+    <select id="selectScoreDistribution" resultType="java.util.Map">
+        SELECT
+            score,
+            bachelor_count,
+            bachelor_cumulative,
+            college_count,
+            college_cumulative,
+            RANK() OVER (ORDER BY score DESC) as score_rank
+        FROM gaokao_score_distribution
+        WHERE year = #{year}
+        AND category = #{category}
+        ORDER BY score DESC
+    </select>
+
+    <select id="selectScoreRank" resultType="java.util.Map">
+        WITH score_data AS (
+            SELECT
+                score,
+                bachelor_cumulative,
+                RANK() OVER (ORDER BY score DESC) as score_rank
+            FROM gaokao_score_distribution
+            WHERE year = #{year}
+            AND category = #{category}
+        )
+        SELECT
+            #{score} as input_score,
+            (SELECT score_rank FROM score_data WHERE score = #{score}) as exact_rank,
+            (SELECT bachelor_cumulative FROM score_data
+             WHERE score &lt;= #{score} ORDER BY score DESC LIMIT 1) as estimated_rank,
+            (SELECT COUNT(*) FROM score_data WHERE score &gt;= #{score}) as higher_count,
+            (SELECT COUNT(*) FROM score_data WHERE score &lt; #{score}) as lower_count
+    </select>
+
+</mapper>

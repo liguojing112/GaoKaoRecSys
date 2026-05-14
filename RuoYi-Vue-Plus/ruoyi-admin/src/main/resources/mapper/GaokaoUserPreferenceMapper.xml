@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.gaokao.mapper.GaokaoUserPreferenceMapper">
+
+    <resultMap id="BaseResultMap" type="org.dromara.gaokao.domain.GaokaoUserPreference">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="category" column="category" jdbcType="VARCHAR"/>
+            <result property="score" column="score" jdbcType="INTEGER"/>
+            <result property="preferProvince" column="prefer_province" jdbcType="VARCHAR"/>
+            <result property="preferUniversity" column="prefer_university" jdbcType="VARCHAR"/>
+            <result property="preferMajor" column="prefer_major" jdbcType="VARCHAR"/>
+            <result property="prefer985" column="prefer_985" jdbcType="BOOLEAN"/>
+            <result property="prefer211" column="prefer_211" jdbcType="BOOLEAN"/>
+            <result property="preferDoubleFirstClass" column="prefer_double_first_class" jdbcType="BOOLEAN"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, category, score, prefer_province, prefer_university, prefer_major,
+        prefer_985, prefer_211, prefer_double_first_class, remark, create_time, update_time
+    </sql>
+</mapper>

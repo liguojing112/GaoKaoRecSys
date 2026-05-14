@@ -1,0 +1,37 @@
+# IDE
+.idea/
+.vscode/
+.claude/
+*.iml
+
+# Java
+target/
+*.class
+*.jar
+
+# Node
+node_modules/
+dist/
+.nuxt/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup
+backup/
+
+# Python
+__pycache__/
+*.pyc
+
+# Stale copy
+GaoKaoRecSys/
+
+# Temp
+pack.py
+create_zip.py

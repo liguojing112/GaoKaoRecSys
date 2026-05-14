@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.gaokao.mapper.GaokaoAdmissionDataMapper">
+
+    <resultMap id="BaseResultMap" type="org.dromara.gaokao.domain.GaokaoAdmissionData">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="year" column="year" jdbcType="INTEGER"/>
+            <result property="batch" column="batch" jdbcType="VARCHAR"/>
+            <result property="category" column="category" jdbcType="VARCHAR"/>
+            <result property="universityCode" column="university_code" jdbcType="VARCHAR"/>
+            <result property="universityName" column="university_name" jdbcType="VARCHAR"/>
+            <result property="majorGroupCode" column="major_group_code" jdbcType="VARCHAR"/>
+            <result property="majorCode" column="major_code" jdbcType="VARCHAR"/>
+            <result property="majorName" column="major_name" jdbcType="VARCHAR"/>
+            <result property="planCount" column="plan_count" jdbcType="INTEGER"/>
+            <result property="minScore" column="min_score" jdbcType="INTEGER"/>
+            <result property="maxScore" column="max_score" jdbcType="INTEGER"/>
+            <result property="avgScore" column="avg_score" jdbcType="NUMERIC"/>
+            <result property="minRanking" column="min_ranking" jdbcType="INTEGER"/>
+            <result property="maxRanking" column="max_ranking" jdbcType="INTEGER"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, year, batch, category, university_code, university_name, major_group_code, 
+        major_code, major_name, plan_count, min_score, max_score, avg_score, 
+        min_ranking, max_ranking, remark, create_time, update_time
+    </sql>
+</mapper>

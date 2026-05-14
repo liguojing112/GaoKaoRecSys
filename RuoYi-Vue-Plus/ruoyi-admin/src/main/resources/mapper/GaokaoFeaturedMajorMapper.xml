@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.dromara.gaokao.mapper.GaokaoFeaturedMajorMapper">
+
+    <resultMap id="BaseResultMap" type="org.dromara.gaokao.domain.GaokaoFeaturedMajor">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="universityCode" column="university_code" jdbcType="VARCHAR"/>
+            <result property="universityName" column="university_name" jdbcType="VARCHAR"/>
+            <result property="majorCode" column="major_code" jdbcType="VARCHAR"/>
+            <result property="majorName" column="major_name" jdbcType="VARCHAR"/>
+            <result property="isNationalFeature" column="is_national_feature" jdbcType="BOOLEAN"/>
+            <result property="remark" column="remark" jdbcType="VARCHAR"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, university_code, university_name, major_code, major_name, 
+        is_national_feature, remark, create_time, update_time
+    </sql>
+</mapper>

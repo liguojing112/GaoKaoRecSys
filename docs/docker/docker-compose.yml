@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: gaokao-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: gaokao
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - d:/GaoKaoRecSys/data/cvs:/cvs
+      - d:/GaoKaoRecSys/RuoYi-Vue-Plus/script/sql/postgres/postgres_ry_vue_5.X.sql:/docker-entrypoint-initdb.d/00_ruoyi.sql
+      - d:/GaoKaoRecSys/docs/sql/01_business.sql:/docker-entrypoint-initdb.d/01_business.sql
+      - d:/GaoKaoRecSys/docs/sql/02_dict.sql:/docker-entrypoint-initdb.d/02_dict.sql
+      - d:/GaoKaoRecSys/docs/sql/03_menu.sql:/docker-entrypoint-initdb.d/03_menu.sql
+      - d:/GaoKaoRecSys/docs/sql/04_test_data.sql:/docker-entrypoint-initdb.d/04_test_data.sql
+      - d:/GaoKaoRecSys/docs/docker/init-db.sql:/docker-entrypoint-initdb.d/05_init_data.sql
+    restart: always
+    networks:
+      - gaokao-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: gaokao-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    restart: always
+    networks:
+      - gaokao-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  gaokao-network:
+    driver: bridge
