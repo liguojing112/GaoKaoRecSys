@@ -32,6 +32,13 @@ __pycache__/
 # Stale copy
 GaoKaoRecSys/
 
+# Database binaries
+*.mv.db
+*.trace.db
+
+# Delivery archives
+*.zip
+
 # Temp
 pack.py
 create_zip.py

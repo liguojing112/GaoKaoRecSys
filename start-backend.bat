@@ -4,8 +4,7 @@ title GaoKao Backend
 
 set SCRIPT_DIR=%~dp0
 set BACKEND_DIR=%SCRIPT_DIR%RuoYi-Vue-Plus
-set JAVA_HOME=%USERPROFILE%\.jdks\temurin-24
-set JAR_FILE=%BACKEND_DIR%\ruoyi-admin\target\ruoyi-admin.jar
+set JAR_FILE=%BACKEND_DIR%\gaokao-backend.jar
 
 echo ============================================
 echo   GaoKao Backend Startup (Zero-Install)
@@ -13,14 +12,38 @@ echo ============================================
 
 echo.
 echo [Check Java]...
-if not exist "%JAVA_HOME%\bin\java.exe" (
-    echo   [ERROR] Java not found: %JAVA_HOME%
-    echo   Please install Java 24 from https://adoptium.net/
-    pause
-    exit /b 1
+
+:: Try multiple common Java 24 locations
+set JAVA_HOME=
+for %%d in (
+    "%USERPROFILE%\.jdks\temurin-24"
+    "C:\Program Files\Eclipse Adoptium\jdk-24.0.0.36-hotspot"
+    "C:\Program Files\Java\jdk-24"
+    "%JAVA_HOME%"
+) do (
+    if exist "%%~d\bin\java.exe" (
+        set JAVA_HOME=%%~d
+    )
 )
-set PATH=%JAVA_HOME%\bin;%PATH%
-echo   Java OK
+
+:: Fallback: try to use java from PATH
+if not defined JAVA_HOME (
+    for /f "tokens=*" %%i in ('where java 2^>nul') do (
+        set JAVA_FOUND=%%i
+    )
+    if defined JAVA_FOUND (
+        echo   Using java from PATH: !JAVA_FOUND!
+    ) else (
+        echo   [ERROR] Java 24 not found.
+        echo   Please install from: https://adoptium.net/
+        echo   Or set JAVA_HOME environment variable.
+        pause
+        exit /b 1
+    )
+) else (
+    set PATH=%JAVA_HOME%\bin;%PATH%
+    echo   Java OK: !JAVA_HOME!
+)
 
 echo.
 echo [1/2] Stopping old backend on ports 8080/15432/6379...

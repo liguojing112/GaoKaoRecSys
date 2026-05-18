@@ -58,6 +58,15 @@ public class GaokaoAnalyticsServiceImpl implements GaokaoAnalyticsService {
         BigDecimal minScore = bo.getScoreRangeMin() != null ? bo.getScoreRangeMin() : userScore.subtract(new BigDecimal("30"));
         BigDecimal maxScore = bo.getScoreRangeMax() != null ? bo.getScoreRangeMax() : userScore.add(new BigDecimal("20"));
 
+        // 如果用户未提供排位，自动查一分一段表估算
+        if (bo.getRank() == null && bo.getScore() != null) {
+            Map<String, Object> rankData = gaokaoAnalyticsMapper.selectUserRank(
+                    bo.getCategory(), bo.getScore().intValue());
+            if (rankData != null && rankData.get("estimated_rank") != null) {
+                bo.setRank(((Number) rankData.get("estimated_rank")).intValue());
+            }
+        }
+
         // ===== 阶段一：SQL粗筛 + Java规则过滤 =====
         List<VolunteerRecommendVo> candidates = gaokaoAnalyticsMapper.selectVolunteerRecommend(
                 bo.getCategory(), batch, minScore, maxScore, userScore,
@@ -106,6 +115,7 @@ public class GaokaoAnalyticsServiceImpl implements GaokaoAnalyticsService {
                     .setScale(2, java.math.RoundingMode.HALF_UP);
 
             vo.setWeightedScore(total);
+            vo.setAdmissionProbability(total);
             vo.setScoreBreakdown(breakdown);
         }
 
@@ -118,9 +128,9 @@ public class GaokaoAnalyticsServiceImpl implements GaokaoAnalyticsService {
         List<VolunteerRecommendVo> safetyList = new ArrayList<>();
         for (VolunteerRecommendVo vo : candidates) {
             BigDecimal ws = vo.getWeightedScore();
-            if (ws.compareTo(new BigDecimal("80")) >= 0) {
+            if (ws.compareTo(new BigDecimal("68")) >= 0) {
                 safetyList.add(vo);
-            } else if (ws.compareTo(new BigDecimal("50")) >= 0) {
+            } else if (ws.compareTo(new BigDecimal("38")) >= 0) {
                 matchList.add(vo);
             } else {
                 reachList.add(vo);
@@ -180,7 +190,7 @@ public class GaokaoAnalyticsServiceImpl implements GaokaoAnalyticsService {
     // ======================== 加权评分 ========================
 
     private BigDecimal calcRankMatchScore(VolunteerRecommendVo vo, Integer userRank) {
-        if (userRank == null || vo.getAdmissionRank() == null) return new BigDecimal("50");
+        if (userRank == null || vo.getAdmissionRank() == null) return new BigDecimal("60");
         int diff = userRank - vo.getAdmissionRank(); // 负值=用户位次更好
         int absDiff = Math.abs(diff);
         if (absDiff <= 500) return new BigDecimal("100");
@@ -219,7 +229,7 @@ public class GaokaoAnalyticsServiceImpl implements GaokaoAnalyticsService {
     private BigDecimal calcStabilityScore(VolunteerRecommendVo vo, Map<String, Map<String, Object>> stabilityMap) {
         String key = vo.getUniversityCode() + "|" + vo.getMajorGroupCode();
         Map<String, Object> row = stabilityMap.get(key);
-        if (row == null || row.get("score_stddev") == null) return new BigDecimal("50");
+        if (row == null || row.get("score_stddev") == null) return new BigDecimal("55");
         double stddev = ((Number) row.get("score_stddev")).doubleValue();
         if (stddev < 3) return new BigDecimal("100");
         if (stddev < 8) return new BigDecimal("80");

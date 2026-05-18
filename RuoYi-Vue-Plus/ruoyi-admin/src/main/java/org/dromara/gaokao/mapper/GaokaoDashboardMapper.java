@@ -63,7 +63,7 @@ public interface GaokaoDashboardMapper {
             "  ui.type, " +
             "  MIN(ad.min_score) as minScore " +
             "FROM gaokao_university_info ui " +
-            "LEFT JOIN gaokao_admission_data ad ON RIGHT(ui.university_code, 5) = ad.university_code " +
+            "LEFT JOIN gaokao_admission_data ad ON ui.short_code = ad.university_code " +
             "WHERE ui.level = '本科' " +
             "GROUP BY ui.university_code, ui.university_name, ui.level, ui.type, " +
             "  ui.is_985, ui.is_211, ui.is_double_first_class " +

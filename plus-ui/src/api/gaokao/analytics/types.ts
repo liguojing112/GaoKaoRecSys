@@ -3,17 +3,24 @@ export interface VolunteerRecommendVo {
   universityCode: string;
   universityName: string;
   majorGroupCode: string;
+  majorName: string;
   admissionScore: number;
   admissionRank: number;
   scoreDiff: number;
   rankDiff: number;
   admissionProbability: number;
+  weightedScore: number;
+  scoreBreakdown: Record<string, number>;
   year: number;
   level: string;
   type: string;
+  province: string;
+  city: string;
   is985: boolean;
   is211: boolean;
   isDoubleFirstClass: boolean;
+  isNationalFeature: boolean;
+  subjectRequirement: string;
 }
 
 export interface AdmissionTrendVo {

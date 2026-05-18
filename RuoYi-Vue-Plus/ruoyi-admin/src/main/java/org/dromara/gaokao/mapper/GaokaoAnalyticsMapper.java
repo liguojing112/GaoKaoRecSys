@@ -49,4 +49,7 @@ public interface GaokaoAnalyticsMapper {
     Map<String, Object> selectScoreRank(@Param("year") Integer year,
                                          @Param("category") String category,
                                          @Param("score") Integer score);
+
+    Map<String, Object> selectUserRank(@Param("category") String category,
+                                        @Param("score") Integer score);
 }

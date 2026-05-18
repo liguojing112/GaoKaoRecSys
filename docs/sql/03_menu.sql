@@ -111,6 +111,23 @@ INSERT INTO sys_role_menu (role_id, menu_id)
 SELECT r.role_id, m.menu_id
 FROM sys_role r
 CROSS JOIN sys_menu m
-WHERE r.role_key = 'admin' 
-AND (m.menu_name LIKE '%高考%' OR m.menu_name LIKE '%志愿%' OR m.menu_name LIKE '%投档%' 
+WHERE r.role_key = 'superadmin'
+AND (m.menu_name LIKE '%高考%' OR m.menu_name LIKE '%志愿%' OR m.menu_name LIKE '%投档%'
      OR m.menu_name LIKE '%高校%' OR m.menu_name LIKE '%专业%' OR m.menu_name LIKE '%分析%' OR m.menu_name LIKE '%推荐%');
+
+-- 分配分析推荐模块给普通用户角色（test1、test2）—— 包含父菜单"高考志愿管理"
+INSERT INTO sys_role_menu (role_id, menu_id)
+SELECT r.role_id, m.menu_id
+FROM sys_role r
+CROSS JOIN sys_menu m
+WHERE r.role_key IN ('test1', 'test2')
+AND (m.menu_id = 30000
+     OR m.menu_id IN (30007, 30008, 30009, 30010, 30011, 30016, 30017, 30131, 30132, 30133, 30134, 30135, 30136));
+
+-- 分配数据管理模块给普通用户角色（分数分布/排位查询页面需要调用一分一段表API）
+INSERT INTO sys_role_menu (role_id, menu_id)
+SELECT r.role_id, m.menu_id
+FROM sys_role r
+CROSS JOIN sys_menu m
+WHERE r.role_key IN ('test1', 'test2')
+AND m.menu_id IN (30001, 30005, 30119);

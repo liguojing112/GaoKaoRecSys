@@ -77,7 +77,7 @@
       </template>
 
       <el-tabs v-model="activeTab">
-        <el-tab-pane label="冲一冲 (录取概率30%-50%)" name="冲">
+        <el-tab-pane label="冲一冲 (综合评分 ＜ 50)" name="冲">
           <el-table :data="recommendData['冲']" border stripe v-loading="loading">
             <template #empty>
               <div class="py-8">
@@ -108,9 +108,29 @@
                 </span>
               </template>
             </el-table-column>
-            <el-table-column label="录取概率" prop="admissionProbability" min-width="100" align="center">
+            <el-table-column label="综合评分" prop="admissionProbability" min-width="120" align="center">
               <template #default="{ row }">
-                <el-progress :percentage="row.admissionProbability" :color="getProbabilityColor(row.admissionProbability)" />
+                <el-popover placement="top" :width="240" trigger="hover">
+                  <template #reference>
+                    <el-progress
+                      :percentage="Math.round(row.admissionProbability || 0)"
+                      :color="getProbabilityColor(row.admissionProbability)"
+                      :stroke-width="8"
+                    />
+                  </template>
+                  <div class="text-sm">
+                    <div class="font-bold mb-2">评分明细</div>
+                    <div v-for="(val, key) in row.scoreBreakdown" :key="key" class="flex justify-between py-0.5">
+                      <span class="text-gray-500">{{ key }}</span>
+                      <span class="font-bold">{{ val }}</span>
+                    </div>
+                    <el-divider class="my-2" />
+                    <div class="flex justify-between font-bold text-base">
+                      <span>综合评分</span>
+                      <span class="text-blue-600">{{ row.weightedScore }}</span>
+                    </div>
+                  </div>
+                </el-popover>
               </template>
             </el-table-column>
             <el-table-column label="院校层次" min-width="180">
@@ -125,7 +145,7 @@
             <el-table-column label="年份" prop="year" min-width="80" align="center" />
           </el-table>
         </el-tab-pane>
-        <el-tab-pane label="稳一稳 (录取概率50%-80%)" name="稳">
+        <el-tab-pane label="稳一稳 (综合评分 50-80)" name="稳">
           <el-table :data="recommendData['稳']" border stripe v-loading="loading">
             <template #empty>
               <div class="py-8">
@@ -156,9 +176,29 @@
                 </span>
               </template>
             </el-table-column>
-            <el-table-column label="录取概率" prop="admissionProbability" min-width="100" align="center">
+            <el-table-column label="综合评分" prop="admissionProbability" min-width="120" align="center">
               <template #default="{ row }">
-                <el-progress :percentage="row.admissionProbability" :color="getProbabilityColor(row.admissionProbability)" />
+                <el-popover placement="top" :width="240" trigger="hover">
+                  <template #reference>
+                    <el-progress
+                      :percentage="Math.round(row.admissionProbability || 0)"
+                      :color="getProbabilityColor(row.admissionProbability)"
+                      :stroke-width="8"
+                    />
+                  </template>
+                  <div class="text-sm">
+                    <div class="font-bold mb-2">评分明细</div>
+                    <div v-for="(val, key) in row.scoreBreakdown" :key="key" class="flex justify-between py-0.5">
+                      <span class="text-gray-500">{{ key }}</span>
+                      <span class="font-bold">{{ val }}</span>
+                    </div>
+                    <el-divider class="my-2" />
+                    <div class="flex justify-between font-bold text-base">
+                      <span>综合评分</span>
+                      <span class="text-blue-600">{{ row.weightedScore }}</span>
+                    </div>
+                  </div>
+                </el-popover>
               </template>
             </el-table-column>
             <el-table-column label="院校层次" min-width="180">
@@ -173,7 +213,7 @@
             <el-table-column label="年份" prop="year" min-width="80" align="center" />
           </el-table>
         </el-tab-pane>
-        <el-tab-pane label="保一保 (录取概率80%以上)" name="保">
+        <el-tab-pane label="保一保 (综合评分 ≥ 80)" name="保">
           <el-table :data="recommendData['保']" border stripe v-loading="loading">
             <template #empty>
               <div class="py-8">
@@ -204,9 +244,29 @@
                 </span>
               </template>
             </el-table-column>
-            <el-table-column label="录取概率" prop="admissionProbability" min-width="100" align="center">
+            <el-table-column label="综合评分" prop="admissionProbability" min-width="120" align="center">
               <template #default="{ row }">
-                <el-progress :percentage="row.admissionProbability" :color="getProbabilityColor(row.admissionProbability)" />
+                <el-popover placement="top" :width="240" trigger="hover">
+                  <template #reference>
+                    <el-progress
+                      :percentage="Math.round(row.admissionProbability || 0)"
+                      :color="getProbabilityColor(row.admissionProbability)"
+                      :stroke-width="8"
+                    />
+                  </template>
+                  <div class="text-sm">
+                    <div class="font-bold mb-2">评分明细</div>
+                    <div v-for="(val, key) in row.scoreBreakdown" :key="key" class="flex justify-between py-0.5">
+                      <span class="text-gray-500">{{ key }}</span>
+                      <span class="font-bold">{{ val }}</span>
+                    </div>
+                    <el-divider class="my-2" />
+                    <div class="flex justify-between font-bold text-base">
+                      <span>综合评分</span>
+                      <span class="text-blue-600">{{ row.weightedScore }}</span>
+                    </div>
+                  </div>
+                </el-popover>
               </template>
             </el-table-column>
             <el-table-column label="院校层次" min-width="180">
@@ -295,7 +355,7 @@ const handleRecommend = async () => {
 };
 
 onMounted(() => {
-  handleRecommend();
+  // 不自动触发查询，等待用户点击"开始推荐"按钮
 });
 </script>
 

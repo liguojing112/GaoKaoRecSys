@@ -61,6 +61,7 @@ CREATE INDEX idx_admission_year ON gaokao_admission_data(year);
 CREATE INDEX idx_admission_category ON gaokao_admission_data(category);
 CREATE INDEX idx_admission_university ON gaokao_admission_data(university_code);
 CREATE INDEX idx_admission_tenant ON gaokao_admission_data(tenant_id);
+CREATE INDEX idx_admission_cat_batch_score ON gaokao_admission_data(category, batch, min_score);
 
 -- 2.2 高校信息表
 CREATE TABLE gaokao_university_info (
@@ -90,6 +91,9 @@ CREATE INDEX idx_university_code ON gaokao_university_info(university_code);
 CREATE INDEX idx_university_name ON gaokao_university_info(university_name);
 CREATE INDEX idx_university_province ON gaokao_university_info(province);
 CREATE INDEX idx_university_tenant ON gaokao_university_info(tenant_id);
+ALTER TABLE gaokao_university_info ADD COLUMN IF NOT EXISTS short_code VARCHAR(5);
+UPDATE gaokao_university_info SET short_code = RIGHT(university_code, 5);
+CREATE INDEX IF NOT EXISTS idx_uni_short_code ON gaokao_university_info(short_code);
 
 -- 2.3 专业信息表
 CREATE TABLE gaokao_major_info (
@@ -373,6 +377,10 @@ CREATE INDEX IF NOT EXISTS idx_univ_province ON gaokao_university_info(province)
 CREATE INDEX IF NOT EXISTS idx_univ_985 ON gaokao_university_info(is_985) WHERE is_985 = true;
 CREATE INDEX IF NOT EXISTS idx_univ_211 ON gaokao_university_info(is_211) WHERE is_211 = true;
 CREATE INDEX IF NOT EXISTS idx_univ_double ON gaokao_university_info(is_double_first_class) WHERE is_double_first_class = true;
+
+CREATE INDEX IF NOT EXISTS idx_mg_univ_name_major ON gaokao_major_group(university_name, major_name);
+CREATE INDEX IF NOT EXISTS idx_fm_univ_name_major ON gaokao_featured_major(university_name, major_name);
+CREATE INDEX IF NOT EXISTS idx_admission_code_group ON gaokao_admission_data(university_code, major_group_code);
 
 -- =============================================
 -- 5. 刷新物化视图的函数

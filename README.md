@@ -1,111 +1,117 @@
 # 高考志愿推荐系统 (GaoKaoRecSys)
 
-> **一个紧急救火的毕设项目——2 天内从零交付完整的高考志愿推荐与数据分析平台。**
+> 基于 RuoYi-Vue-Plus 构建的高考志愿智能推荐与数据分析平台，零外部依赖一键启动。
 
-## 项目背景
-
-客户（毕业生雇主）原有毕设项目存在严重问题：数据缺失率高达 55%（高校类型字段大部分为空）、学位信息 100% 为空、官网链接无一可用，且系统无法正常演示。本项目在接到求助后，2 天内完成了数据修复、功能补全、系统调优和文档整理，确保雇主顺利通过答辩演示。
-
-## 功能概览
+## 功能模块
 
 | 模块 | 说明 |
 |------|------|
-| **仪表盘** | 高校类型分布、学位分布、录取趋势等可视化统计 |
-| **高校信息管理** | 2847 所高校的类型、官网、排名、层次等信息管理与查询 |
-| **专业信息管理** | 792 个专业的学位授予、专业分类、培养方向管理 |
-| **专业组管理** | 按选科要求与专业组合的专业组维护 |
-| **录取数据管理** | 2024 年广东省各批次录取分数线与投档数据 |
-| **分数分布分析** | 高考分数段统计与排名分析 |
-| **志愿模拟填报** | 基于用户偏好与历史数据的志愿方案智能推荐 |
+| **仪表盘** | 高校数量、专业数量、录取数据量、用户数统计，高校类型分布饼图 |
+| **高校信息管理** | 2847 所高校的层次、类型、省份、城市、985/211/双一流标签管理 |
+| **专业信息管理** | 792 个专业的学位授予、专业分类管理 |
+| **专业组管理** | 按选科要求与专业组合的专业组维护（含国家特色专业标注） |
+| **录取数据管理** | 2023-2024 年广东省本科/专科/特殊类型招生投档数据 |
+| **一分一段表** | 高考分数段统计与排位查询（含 2023-2024 数据） |
+| **分数分布查询** | 按年份/科类查询各分数段的本科/专科累计人数 |
+| **分数排位查询** | 输入分数查询省内排位 |
+| **志愿智能推荐** | 基于分数、排位、选科、城市偏好，自动分"冲/稳/保"三档推荐 |
+| **录取趋势分析** | 高校历年录取分数线与排位变化趋势 |
 | **数据导入** | 支持 Excel/CSV 批量导入高校、专业、录取数据 |
 
 ## 技术栈
 
-| 层级 | 技术 |
-|------|------|
-| **后端框架** | Spring Boot 3.5.12，基于 [RuoYi-Vue-Plus](https://gitee.com/dromara/RuoYi-Vue-Plus) 5.6.0 |
-| **ORM** | MyBatis-Plus 3.5.16 |
-| **权限** | Sa-Token 1.44.0 |
-| **数据库** | 内嵌 H2（开发），兼容 PostgreSQL（生产） |
-| **前端框架** | Vue 3 + Vite + TypeScript |
-| **UI 组件** | Element Plus 2.x |
-| **数据处理** | Python 3 + pandas + openpyxl |
+| 层级 | 技术 | 说明 |
+|------|------|------|
+| 后端框架 | Spring Boot 3.5.12 + RuoYi-Vue-Plus 5.6.0 | |
+| 数据库 | 内嵌 H2 (PostgreSQL 兼容模式) | 零安装，首次启动自动初始化 |
+| 缓存 | 内嵌 Redis 5.0.14 | 零安装，随应用启动 |
+| ORM | MyBatis-Plus 3.5.16 | |
+| 权限 | Sa-Token 1.44.0 + JWT | |
+| 前端框架 | Vue 3 + Vite 7 + TypeScript | |
+| UI 组件 | Element Plus 2.x | |
 
 ## 项目结构
 
 ```
-├── RuoYi-Vue-Plus/          # 后端（ruoyi-admin 模块为核心业务）
-│   ├── ruoyi-admin/         #  ⮕ 高考业务代码（controller/service/mapper）
-│   ├── ruoyi-common/        #  通用工具与配置
-│   ├── ruoyi-extend/        #  第三方扩展集成
-│   └── ruoyi-modules/       #  业务子模块
-├── plus-ui/                 # 前端（Vue 3 + Element Plus）
-├── data/                    # 数据文件（Excel/CSV）
-├── data-processor/          # 数据处理脚本
-├── scripts/                 # 运维脚本（数据导入/转换）
-├── docs/                    # 项目文档与维护日志
-├── start-backend.bat        # 后端一键启动
-├── start-frontend.bat       # 前端一键启动
-├── start-all.bat            # 一键启动全部服务
-└── stop-all.bat             # 一键停止全部服务
+├── RuoYi-Vue-Plus/              # 后端
+│   ├── ruoyi-admin/             #  高考业务代码（controller/service/mapper）
+│   ├── ruoyi-common/            #  通用工具
+│   ├── ruoyi-extend/            #  第三方集成
+│   ├── ruoyi-modules/           #  业务子模块
+│   └── gaokao-backend.jar       #  预编译 JAR（169MB，直接运行）
+├── plus-ui/                     # 前端（Vue 3 + Element Plus）
+├── data/                        # H2 数据库初始化脚本（gaokao_h2.sql）
+├── docs/sql/                    # 数据库设计文档与维护 SQL
+├── scripts/                     # 运维脚本
+├── start-backend.bat            # 后端一键启动
+└── GaoKaoRecSys_v3.zip          # 交付压缩包（含 JAR + 全量数据）
 ```
 
-## 快速启动
+## 快速启动（命令行）
 
 ### 环境要求
 
-- **JDK 17+**（推荐 JDK 24，安装到 `%USERPROFILE%\.jdks\temurin-24`）
+- **JDK 17+**（推荐 JDK 24）
 - **Node.js 18+**
-- **Maven 3.9+**（源码编译时需要）
+- **pnpm**（`npm i -g pnpm`）
+
+无需安装 PostgreSQL、Redis 或 Maven。
 
 ### 启动后端
 
-方式一：直接运行编译好的 JAR（无需 Maven，248MB 已包含在 `RuoYi-Vue-Plus/ruoyi-admin/target/` 中）
-
-```bat
-set JAVA_HOME=%USERPROFILE%\.jdks\temurin-24
-java -jar RuoYi-Vue-Plus\ruoyi-admin\target\ruoyi-admin.jar
-```
-
-方式二：从源码编译启动
-
-```bat
+```bash
 cd RuoYi-Vue-Plus
-mvn -pl ruoyi-admin -am package -DskipTests
-java -jar ruoyi-admin/target/ruoyi-admin.jar
+java -jar gaokao-backend.jar
 ```
 
-启动后访问：
-- API 文档：http://localhost:8080/swagger-ui.html
-- 后端接口：http://localhost:8080
+首次启动会自动初始化数据库（约 2 分钟），看到 `RuoYi-Vue-Plus启动成功` 即就绪。
+
+> 如果端口 6379 被占用：`netstat -ano | findstr :6379` → `taskkill /F /PID <PID>`
 
 ### 启动前端
 
-```bat
+```bash
 cd plus-ui
-npm install        # 仅首次
-npm run dev        # 开发模式，默认端口 80
+pnpm install      # 仅首次
+pnpm dev
 ```
 
 ### 访问系统
 
-浏览器打开 `http://localhost`，使用以下账号登录：
+浏览器打开 `http://localhost:8084`，使用以下账号登录：
 
 | 角色 | 用户名 | 密码 |
 |------|--------|------|
 | 管理员 | admin | admin123 |
-| 测试用户 | test | test123 |
+| 测试用户 | test | 666666 |
+| 测试用户 | test1 | 666666 |
 
-## 救火记录
+### API 文档
 
-核心修复内容（详见 [docs/MAINTENANCE.md](docs/MAINTENANCE.md)）：
+http://localhost:8080/swagger-ui.html
 
-- **高校类型数据修复**：覆盖率从 44.9% 提升至 97.5%，基于雇主提供的 Excel 文件匹配 + 类型标准化
-- **学位信息回填**：从 0% 覆盖至 100%，基于教育部标准学科门类映射推断学位授予类型
-- **高校官网补全**：从 0% 修复至 90.3%，匹配 2570 所高校官网链接
-- **仪表盘饼图修复**：将"未分类"占比从 55% 降至 0.3%（过滤专科，仅统计本科）
-- **框架菜单隐藏**：隐藏 RuoYi 内置系统管理菜单，仅展示高考业务功能
-- **RuoYi-Vue-Plus 框架集成**：基于框架快速搭建后台管理系统
+## 主要改进记录
+
+### 零安装启动
+- 数据库从外部 PostgreSQL 迁移为内嵌 H2（PostgreSQL 兼容模式），启动时自动建表导入数据
+- 缓存从外部 Redis 迁移为内嵌嵌入式 Redis
+- `start-backend.bat` 自动检测 JDK 路径、清理端口、健康检查
+
+### 志愿推荐优化
+- 自动从一分一段表推算用户排位
+- 优化评分公式阈值（保≥68，稳≥38，冲<38），解决"保一保"永远为空的问题
+- 评分维度：位次匹配(40%) + 录取稳定性(25%) + 学校档次(15%) + 城市热度(10%) + 专业就业(10%)
+
+### 权限修复
+- 分数分布查询 / 分数排位查询页面需要调用一分一段表 API（`gaokao:score:list` 权限）
+- 三层修复：`gaokao_h2.sql`（新库）→ `docs/sql/03_menu.sql`（文档）→ `EmbeddedPostgresInitializer` 自动迁移（已有库）  
+- 每次启动自动检查并补充缺失权限
+
+### 数据完整性
+- 高校类型覆盖率：44.9% → 97.5%
+- 学位信息覆盖率：0% → 100%
+- 高校官网覆盖率：0% → 90.3%
+- 一分一段表：含 2023-2024 两年数据（历史/物理两科）
 
 ## License
 

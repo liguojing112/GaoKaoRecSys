@@ -45,7 +45,7 @@ spring:
         master:
           type: ${spring.datasource.type}
           driverClassName: org.h2.Driver
-          url: jdbc:h2:file:./data/gaokao;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+          url: jdbc:h2:file:./data/gaokao;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=YEAR,VALUE
           username: sa
           password:
 #        # 从库数据源

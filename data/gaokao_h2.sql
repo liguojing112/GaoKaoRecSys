@@ -1,284 +1,230 @@
 -- PostgreSQL database dump
 -- Dumped from database version 14.22
 -- Dumped by pg_dump version 14.22
--- Name: cast_varchar_to_timestamp(character varying); Type: FUNCTION; Schema: public; Owner: -
--- Name: CAST (character varying AS timestamp with time zone); Type: CAST; Schema: -; Owner: -
+-- Name: cast_varchar_to_timestamp(VARCHAR); Type: FUNCTION; Schema: public; Owner: -
+-- Name: CAST (VARCHAR AS TIMESTAMP); Type: CAST; Schema: -; Owner: -
 -- Name: refresh_analytics_mviews(); Type: FUNCTION; Schema: public; Owner: -
 -- Name: gaokao_admission_data; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_admission_data (
     id bigint NOT NULL,
-    year integer NOT NULL,
-    batch character varying(50) NOT NULL,
-    category character varying(50) NOT NULL,
-    university_code character varying(20) NOT NULL,
-    university_name character varying(255) NOT NULL,
-    major_group_code character varying(50),
-    major_code character varying(50),
-    major_name character varying(255),
+    "year" integer NOT NULL,
+    batch VARCHAR(50) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    university_code VARCHAR(20) NOT NULL,
+    university_name VARCHAR(255) NOT NULL,
+    major_group_code VARCHAR(50),
+    major_code VARCHAR(50),
+    major_name VARCHAR(255),
     plan_count integer,
     min_score integer,
     max_score integer,
     avg_score numeric(10,2),
     min_ranking integer,
     max_ranking integer,
-    remark character varying(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_admission_data_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_admission_data_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_admission_data_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_featured_major; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_featured_major (
     id bigint NOT NULL,
-    university_code character varying(20),
-    university_name character varying(255) NOT NULL,
-    major_code character varying(20),
-    major_name character varying(255) NOT NULL,
+    university_code VARCHAR(20),
+    university_name VARCHAR(255) NOT NULL,
+    major_code VARCHAR(20),
+    major_name VARCHAR(255) NOT NULL,
     is_national_feature boolean DEFAULT false,
-    remark character varying(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_featured_major_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_featured_major_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_featured_major_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_major_group; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_major_group (
     id bigint NOT NULL,
-    year integer NOT NULL,
-    category character varying(50) NOT NULL,
-    batch character varying(50),
-    university_code character varying(20) NOT NULL,
-    university_name character varying(255) NOT NULL,
-    major_group_code character varying(50) NOT NULL,
-    subject_requirement character varying(255),
-    major_code character varying(50),
-    major_name character varying(255),
+    "year" integer NOT NULL,
+    category VARCHAR(50) NOT NULL,
+    batch VARCHAR(50),
+    university_code VARCHAR(20) NOT NULL,
+    university_name VARCHAR(255) NOT NULL,
+    major_group_code VARCHAR(50) NOT NULL,
+    subject_requirement VARCHAR(255),
+    major_code VARCHAR(50),
+    major_name VARCHAR(255),
     plan_count integer,
-    tuition character varying(100),
+    tuition VARCHAR(100),
     duration integer,
-    remark character varying(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_major_group_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_major_group_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_major_group_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_major_info; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_major_info (
     id bigint NOT NULL,
-    major_code character varying(20) NOT NULL,
-    major_name character varying(255) NOT NULL,
-    category character varying(100) NOT NULL,
-    major_class character varying(100) NOT NULL,
+    major_code VARCHAR(20) NOT NULL,
+    major_name VARCHAR(255) NOT NULL,
+    category VARCHAR(100) NOT NULL,
+    major_class VARCHAR(100) NOT NULL,
     duration integer,
-    degree_type character varying(100),
-    remark character varying(500),
+    degree_type VARCHAR(100),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_major_info_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_major_info_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_major_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_score_distribution; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_score_distribution (
     id bigint NOT NULL,
-    year integer NOT NULL,
-    category character varying(50) NOT NULL,
+    "year" integer NOT NULL,
+    category VARCHAR(50) NOT NULL,
     score integer NOT NULL,
     bachelor_count integer,
     bachelor_cumulative integer,
     college_count integer,
     college_cumulative integer,
-    remark character varying(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_score_distribution_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_score_distribution_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_score_distribution_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_university_info; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_university_info (
     id bigint NOT NULL,
-    university_code character varying(20) NOT NULL,
-    university_name character varying(255) NOT NULL,
-    province character varying(100) NOT NULL,
-    city character varying(100),
-    level character varying(50),
-    type character varying(50),
+    university_code VARCHAR(20) NOT NULL,
+    university_name VARCHAR(255) NOT NULL,
+    province VARCHAR(100) NOT NULL,
+    city VARCHAR(100),
+    level VARCHAR(50),
+    type VARCHAR(50),
     is_985 boolean DEFAULT false,
     is_211 boolean DEFAULT false,
     is_double_first_class boolean DEFAULT false,
-    website character varying(255),
-    address character varying(500),
-    remark character varying(500),
+    website VARCHAR(255),
+    address VARCHAR(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_university_info_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_university_info_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_university_info_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_user_preference; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_user_preference (
     id bigint NOT NULL,
     user_id bigint NOT NULL,
-    category character varying(50),
+    category VARCHAR(50),
     score integer,
-    prefer_province character varying(100),
-    prefer_university character varying(255),
-    prefer_major character varying(255),
+    prefer_province VARCHAR(100),
+    prefer_university VARCHAR(255),
+    prefer_major VARCHAR(255),
     prefer_985 boolean DEFAULT false,
     prefer_211 boolean DEFAULT false,
     prefer_double_first_class boolean DEFAULT false,
-    remark character varying(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_user_preference_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_user_preference_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_user_preference_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_volunteer_detail; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_volunteer_detail (
     id bigint NOT NULL,
     plan_id bigint NOT NULL,
     volunteer_order integer NOT NULL,
-    strategy_type character varying(20),
-    university_code character varying(20),
-    university_name character varying(255) NOT NULL,
-    major_group_code character varying(50),
-    major_name character varying(255),
+    strategy_type VARCHAR(20),
+    university_code VARCHAR(20),
+    university_name VARCHAR(255) NOT NULL,
+    major_group_code VARCHAR(50),
+    major_name VARCHAR(255),
     last_year_score integer,
     last_year_rank integer,
     admission_probability numeric(5,2),
-    remark character varying(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_volunteer_detail_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_volunteer_detail_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_volunteer_detail_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gaokao_volunteer_plan; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gaokao_volunteer_plan (
     id bigint NOT NULL,
     user_id bigint NOT NULL,
-    plan_name character varying(255) NOT NULL,
-    batch character varying(50),
-    category character varying(50),
+    plan_name VARCHAR(255) NOT NULL,
+    batch VARCHAR(50),
+    category VARCHAR(50),
     score integer,
     volunteer_count integer DEFAULT 0,
-    remark character varying(500),
+    remark VARCHAR(500),
     tenant_id bigint,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 -- Name: gaokao_volunteer_plan_id_seq; Type: SEQUENCE; Schema: public; Owner: -
-CREATE SEQUENCE gaokao_volunteer_plan_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
 -- Name: gaokao_volunteer_plan_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 -- Name: gen_table; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE gen_table (
     table_id bigint NOT NULL,
-    data_name character varying(200) DEFAULT ''::character varying,
-    table_name character varying(200) DEFAULT ''::character varying,
-    table_comment character varying(500) DEFAULT ''::character varying,
-    sub_table_name character varying(64) DEFAULT ''::character varying,
-    sub_table_fk_name character varying(64) DEFAULT ''::character varying,
-    class_name character varying(100) DEFAULT ''::character varying,
-    tpl_category character varying(200) DEFAULT 'crud'::character varying,
-    package_name character varying(100) DEFAULT NULL::character varying,
-    module_name character varying(30) DEFAULT NULL::character varying,
-    business_name character varying(30) DEFAULT NULL::character varying,
-    function_name character varying(50) DEFAULT NULL::character varying,
-    function_author character varying(50) DEFAULT NULL::character varying,
-    gen_type character(1) DEFAULT '0'::bpchar NOT NULL,
-    gen_path character varying(200) DEFAULT '/'::character varying,
-    options character varying(1000) DEFAULT NULL::character varying,
+    data_name VARCHAR(200) DEFAULT '',
+    table_name VARCHAR(200) DEFAULT '',
+    table_comment VARCHAR(500) DEFAULT '',
+    sub_table_name VARCHAR(64) DEFAULT '',
+    sub_table_fk_name VARCHAR(64) DEFAULT '',
+    class_name VARCHAR(100) DEFAULT '',
+    tpl_category VARCHAR(200) DEFAULT 'crud',
+    package_name VARCHAR(100) DEFAULT NULL,
+    module_name VARCHAR(30) DEFAULT NULL,
+    business_name VARCHAR(30) DEFAULT NULL,
+    function_name VARCHAR(50) DEFAULT NULL,
+    function_author VARCHAR(50) DEFAULT NULL,
+    gen_type CHAR(1) DEFAULT '0' NOT NULL,
+    gen_path VARCHAR(200) DEFAULT '/',
+    options VARCHAR(1000) DEFAULT NULL,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT NULL
 );
 -- Name: TABLE gen_table; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE gen_table IS '代码生成业务表';
@@ -330,27 +276,27 @@ COMMENT ON COLUMN gen_table.remark IS '备注';
 CREATE TABLE gen_table_column (
     column_id bigint NOT NULL,
     table_id bigint,
-    column_name character varying(200) DEFAULT NULL::character varying,
-    column_comment character varying(500) DEFAULT NULL::character varying,
-    column_type character varying(100) DEFAULT NULL::character varying,
-    java_type character varying(500) DEFAULT NULL::character varying,
-    java_field character varying(200) DEFAULT NULL::character varying,
-    is_pk character(1) DEFAULT NULL::bpchar,
-    is_increment character(1) DEFAULT NULL::bpchar,
-    is_required character(1) DEFAULT NULL::bpchar,
-    is_insert character(1) DEFAULT NULL::bpchar,
-    is_edit character(1) DEFAULT NULL::bpchar,
-    is_list character(1) DEFAULT NULL::bpchar,
-    is_query character(1) DEFAULT NULL::bpchar,
-    query_type character varying(200) DEFAULT 'EQ'::character varying,
-    html_type character varying(200) DEFAULT NULL::character varying,
-    dict_type character varying(200) DEFAULT ''::character varying,
+    column_name VARCHAR(200) DEFAULT NULL,
+    column_comment VARCHAR(500) DEFAULT NULL,
+    column_type VARCHAR(100) DEFAULT NULL,
+    java_type VARCHAR(500) DEFAULT NULL,
+    java_field VARCHAR(200) DEFAULT NULL,
+    is_pk CHAR(1) DEFAULT NULL,
+    is_increment CHAR(1) DEFAULT NULL,
+    is_required CHAR(1) DEFAULT NULL,
+    is_insert CHAR(1) DEFAULT NULL,
+    is_edit CHAR(1) DEFAULT NULL,
+    is_list CHAR(1) DEFAULT NULL,
+    is_query CHAR(1) DEFAULT NULL,
+    query_type VARCHAR(200) DEFAULT 'EQ',
+    html_type VARCHAR(200) DEFAULT NULL,
+    dict_type VARCHAR(200) DEFAULT '',
     sort integer,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone
+    update_time TIMESTAMP
 );
 -- Name: TABLE gen_table_column; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE gen_table_column IS '代码生成业务表字段';
@@ -406,20 +352,20 @@ COMMENT ON COLUMN gen_table_column.update_time IS '更新时间';
 -- Name: sys_client; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_client (
     id bigint NOT NULL,
-    client_id character varying(64) DEFAULT ''::character varying,
-    client_key character varying(32) DEFAULT ''::character varying,
-    client_secret character varying(255) DEFAULT ''::character varying,
-    grant_type character varying(255) DEFAULT ''::character varying,
-    device_type character varying(32) DEFAULT ''::character varying,
+    client_id VARCHAR(64) DEFAULT '',
+    client_key VARCHAR(32) DEFAULT '',
+    client_secret VARCHAR(255) DEFAULT '',
+    grant_type VARCHAR(255) DEFAULT '',
+    device_type VARCHAR(32) DEFAULT '',
     active_timeout integer DEFAULT 1800,
     timeout integer DEFAULT 604800,
-    status character(1) DEFAULT '0'::bpchar,
-    del_flag character(1) DEFAULT '0'::bpchar,
+    status CHAR(1) DEFAULT '0',
+    del_flag CHAR(1) DEFAULT '0',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone
+    update_time TIMESTAMP
 );
 -- Name: TABLE sys_client; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_client IS '系统授权表';
@@ -456,17 +402,17 @@ COMMENT ON COLUMN sys_client.update_time IS '更新时间';
 -- Name: sys_config; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_config (
     config_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    config_name character varying(100) DEFAULT ''::character varying,
-    config_key character varying(100) DEFAULT ''::character varying,
-    config_value character varying(500) DEFAULT ''::character varying,
-    config_type character(1) DEFAULT 'N'::bpchar,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    config_name VARCHAR(100) DEFAULT '',
+    config_key VARCHAR(100) DEFAULT '',
+    config_value VARCHAR(500) DEFAULT '',
+    config_type CHAR(1) DEFAULT 'N',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT NULL
 );
 -- Name: TABLE sys_config; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_config IS '参数配置表';
@@ -497,22 +443,22 @@ COMMENT ON COLUMN sys_config.remark IS '备注';
 -- Name: sys_dept; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_dept (
     dept_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
     parent_id bigint DEFAULT 0,
-    ancestors character varying(500) DEFAULT ''::character varying,
-    dept_name character varying(30) DEFAULT ''::character varying,
-    dept_category character varying(100) DEFAULT NULL::character varying,
+    ancestors VARCHAR(500) DEFAULT '',
+    dept_name VARCHAR(30) DEFAULT '',
+    dept_category VARCHAR(100) DEFAULT NULL,
     order_num integer DEFAULT 0,
     leader bigint,
-    phone character varying(11) DEFAULT NULL::character varying,
-    email character varying(50) DEFAULT NULL::character varying,
-    status character(1) DEFAULT '0'::bpchar,
-    del_flag character(1) DEFAULT '0'::bpchar,
+    phone VARCHAR(11) DEFAULT NULL,
+    email VARCHAR(50) DEFAULT NULL,
+    status CHAR(1) DEFAULT '0',
+    del_flag CHAR(1) DEFAULT '0',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone
+    update_time TIMESTAMP
 );
 -- Name: TABLE sys_dept; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_dept IS '部门表';
@@ -553,20 +499,20 @@ COMMENT ON COLUMN sys_dept.update_time IS '更新时间';
 -- Name: sys_dict_data; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_dict_data (
     dict_code bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
     dict_sort integer DEFAULT 0,
-    dict_label character varying(100) DEFAULT ''::character varying,
-    dict_value character varying(100) DEFAULT ''::character varying,
-    dict_type character varying(100) DEFAULT ''::character varying,
-    css_class character varying(100) DEFAULT NULL::character varying,
-    list_class character varying(100) DEFAULT NULL::character varying,
-    is_default character(1) DEFAULT 'N'::bpchar,
+    dict_label VARCHAR(100) DEFAULT '',
+    dict_value VARCHAR(100) DEFAULT '',
+    dict_type VARCHAR(100) DEFAULT '',
+    css_class VARCHAR(100) DEFAULT NULL,
+    list_class VARCHAR(100) DEFAULT NULL,
+    is_default CHAR(1) DEFAULT 'N',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT NULL
 );
 -- Name: TABLE sys_dict_data; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_dict_data IS '字典数据表';
@@ -601,15 +547,15 @@ COMMENT ON COLUMN sys_dict_data.remark IS '备注';
 -- Name: sys_dict_type; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_dict_type (
     dict_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    dict_name character varying(100) DEFAULT ''::character varying,
-    dict_type character varying(100) DEFAULT ''::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    dict_name VARCHAR(100) DEFAULT '',
+    dict_type VARCHAR(100) DEFAULT '',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT NULL
 );
 -- Name: TABLE sys_dict_type; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_dict_type IS '字典类型表';
@@ -636,17 +582,17 @@ COMMENT ON COLUMN sys_dict_type.remark IS '备注';
 -- Name: sys_logininfor; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_logininfor (
     info_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    user_name character varying(50) DEFAULT ''::character varying,
-    client_key character varying(32) DEFAULT ''::character varying,
-    device_type character varying(32) DEFAULT ''::character varying,
-    ipaddr character varying(128) DEFAULT ''::character varying,
-    login_location character varying(255) DEFAULT ''::character varying,
-    browser character varying(50) DEFAULT ''::character varying,
-    os character varying(50) DEFAULT ''::character varying,
-    status character(1) DEFAULT '0'::bpchar,
-    msg character varying(255) DEFAULT ''::character varying,
-    login_time timestamp without time zone
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    user_name VARCHAR(50) DEFAULT '',
+    client_key VARCHAR(32) DEFAULT '',
+    device_type VARCHAR(32) DEFAULT '',
+    ipaddr VARCHAR(128) DEFAULT '',
+    login_location VARCHAR(255) DEFAULT '',
+    browser VARCHAR(50) DEFAULT '',
+    os VARCHAR(50) DEFAULT '',
+    status CHAR(1) DEFAULT '0',
+    msg VARCHAR(255) DEFAULT '',
+    login_time TIMESTAMP
 );
 -- Name: TABLE sys_logininfor; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_logininfor IS '系统访问记录';
@@ -677,25 +623,25 @@ COMMENT ON COLUMN sys_logininfor.login_time IS '访问时间';
 -- Name: sys_menu; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_menu (
     menu_id bigint NOT NULL,
-    menu_name character varying(50) NOT NULL,
+    menu_name VARCHAR(50) NOT NULL,
     parent_id bigint DEFAULT 0,
     order_num integer DEFAULT 0,
-    path character varying(200) DEFAULT ''::character varying,
-    component character varying(255) DEFAULT NULL::character varying,
-    query_param character varying(255) DEFAULT NULL::character varying,
-    is_frame character(1) DEFAULT '1'::bpchar,
-    is_cache character(1) DEFAULT '0'::bpchar,
-    menu_type character(1) DEFAULT ''::bpchar,
-    visible character(1) DEFAULT '0'::bpchar,
-    status character(1) DEFAULT '0'::bpchar,
-    perms character varying(100) DEFAULT NULL::character varying,
-    icon character varying(100) DEFAULT '#'::character varying,
+    path VARCHAR(200) DEFAULT '',
+    component VARCHAR(255) DEFAULT NULL,
+    query_param VARCHAR(255) DEFAULT NULL,
+    is_frame CHAR(1) DEFAULT '1',
+    is_cache CHAR(1) DEFAULT '0',
+    menu_type CHAR(1) DEFAULT '',
+    visible CHAR(1) DEFAULT '0',
+    status CHAR(1) DEFAULT '0',
+    perms VARCHAR(100) DEFAULT NULL,
+    icon VARCHAR(100) DEFAULT '#',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT ''::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT ''
 );
 -- Name: TABLE sys_menu; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_menu IS '菜单权限表';
@@ -742,17 +688,17 @@ COMMENT ON COLUMN sys_menu.remark IS '备注';
 -- Name: sys_notice; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_notice (
     notice_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    notice_title character varying(50) NOT NULL,
-    notice_type character(1) NOT NULL,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    notice_title VARCHAR(50) NOT NULL,
+    notice_type CHAR(1) NOT NULL,
     notice_content text,
-    status character(1) DEFAULT '0'::bpchar,
+    status CHAR(1) DEFAULT '0',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(255) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(255) DEFAULT NULL
 );
 -- Name: TABLE sys_notice; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_notice IS '通知公告表';
@@ -783,22 +729,22 @@ COMMENT ON COLUMN sys_notice.remark IS '备注';
 -- Name: sys_oper_log; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_oper_log (
     oper_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    title character varying(50) DEFAULT ''::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    title VARCHAR(50) DEFAULT '',
     business_type integer DEFAULT 0,
-    method character varying(100) DEFAULT ''::character varying,
-    request_method character varying(10) DEFAULT ''::character varying,
+    method VARCHAR(100) DEFAULT '',
+    request_method VARCHAR(10) DEFAULT '',
     operator_type integer DEFAULT 0,
-    oper_name character varying(50) DEFAULT ''::character varying,
-    dept_name character varying(50) DEFAULT ''::character varying,
-    oper_url character varying(255) DEFAULT ''::character varying,
-    oper_ip character varying(128) DEFAULT ''::character varying,
-    oper_location character varying(255) DEFAULT ''::character varying,
-    oper_param character varying(4000) DEFAULT ''::character varying,
-    json_result character varying(4000) DEFAULT ''::character varying,
+    oper_name VARCHAR(50) DEFAULT '',
+    dept_name VARCHAR(50) DEFAULT '',
+    oper_url VARCHAR(255) DEFAULT '',
+    oper_ip VARCHAR(128) DEFAULT '',
+    oper_location VARCHAR(255) DEFAULT '',
+    oper_param VARCHAR(4000) DEFAULT '',
+    json_result VARCHAR(4000) DEFAULT '',
     status integer DEFAULT 0,
-    error_msg character varying(4000) DEFAULT ''::character varying,
-    oper_time timestamp without time zone,
+    error_msg VARCHAR(4000) DEFAULT '',
+    oper_time TIMESTAMP,
     cost_time bigint DEFAULT 0
 );
 -- Name: TABLE sys_oper_log; Type: COMMENT; Schema: public; Owner: -
@@ -842,18 +788,18 @@ COMMENT ON COLUMN sys_oper_log.cost_time IS '消耗时间';
 -- Name: sys_oss; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_oss (
     oss_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    file_name character varying(255) DEFAULT ''::character varying NOT NULL,
-    original_name character varying(255) DEFAULT ''::character varying NOT NULL,
-    file_suffix character varying(10) DEFAULT ''::character varying NOT NULL,
-    url character varying(500) DEFAULT ''::character varying NOT NULL,
-    ext1 character varying(500) DEFAULT ''::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    file_name VARCHAR(255) DEFAULT '' NOT NULL,
+    original_name VARCHAR(255) DEFAULT '' NOT NULL,
+    file_suffix VARCHAR(10) DEFAULT '' NOT NULL,
+    url VARCHAR(500) DEFAULT '' NOT NULL,
+    ext1 VARCHAR(500) DEFAULT '',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    service character varying(20) DEFAULT 'minio'::character varying
+    update_time TIMESTAMP,
+    service VARCHAR(20) DEFAULT 'minio'
 );
 -- Name: TABLE sys_oss; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_oss IS 'OSS对象存储表';
@@ -886,25 +832,25 @@ COMMENT ON COLUMN sys_oss.service IS '服务商';
 -- Name: sys_oss_config; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_oss_config (
     oss_config_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    config_key character varying(20) DEFAULT ''::character varying NOT NULL,
-    access_key character varying(255) DEFAULT ''::character varying,
-    secret_key character varying(255) DEFAULT ''::character varying,
-    bucket_name character varying(255) DEFAULT ''::character varying,
-    prefix character varying(255) DEFAULT ''::character varying,
-    endpoint character varying(255) DEFAULT ''::character varying,
-    domain character varying(255) DEFAULT ''::character varying,
-    is_https character(1) DEFAULT 'N'::bpchar,
-    region character varying(255) DEFAULT ''::character varying,
-    access_policy character(1) DEFAULT '1'::bpchar NOT NULL,
-    status character(1) DEFAULT '1'::bpchar,
-    ext1 character varying(255) DEFAULT ''::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    config_key VARCHAR(20) DEFAULT '' NOT NULL,
+    access_key VARCHAR(255) DEFAULT '',
+    secret_key VARCHAR(255) DEFAULT '',
+    bucket_name VARCHAR(255) DEFAULT '',
+    prefix VARCHAR(255) DEFAULT '',
+    endpoint VARCHAR(255) DEFAULT '',
+    domain VARCHAR(255) DEFAULT '',
+    is_https CHAR(1) DEFAULT 'N',
+    region VARCHAR(255) DEFAULT '',
+    access_policy CHAR(1) DEFAULT '1' NOT NULL,
+    status CHAR(1) DEFAULT '1',
+    ext1 VARCHAR(255) DEFAULT '',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT ''::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT ''
 );
 -- Name: TABLE sys_oss_config; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_oss_config IS '对象存储配置表';
@@ -951,19 +897,19 @@ COMMENT ON COLUMN sys_oss_config.remark IS '备注';
 -- Name: sys_post; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_post (
     post_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
     dept_id bigint,
-    post_code character varying(64) NOT NULL,
-    post_category character varying(100) DEFAULT NULL::character varying,
-    post_name character varying(50) NOT NULL,
+    post_code VARCHAR(64) NOT NULL,
+    post_category VARCHAR(100) DEFAULT NULL,
+    post_name VARCHAR(50) NOT NULL,
     post_sort integer NOT NULL,
-    status character(1) NOT NULL,
+    status CHAR(1) NOT NULL,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT NULL
 );
 -- Name: TABLE sys_post; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_post IS '岗位信息表';
@@ -998,21 +944,21 @@ COMMENT ON COLUMN sys_post.remark IS '备注';
 -- Name: sys_role; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_role (
     role_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    role_name character varying(30) NOT NULL,
-    role_key character varying(100) NOT NULL,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    role_name VARCHAR(30) NOT NULL,
+    role_key VARCHAR(100) NOT NULL,
     role_sort integer NOT NULL,
-    data_scope character(1) DEFAULT '1'::bpchar,
+    data_scope CHAR(1) DEFAULT '1',
     menu_check_strictly boolean DEFAULT true,
     dept_check_strictly boolean DEFAULT true,
-    status character(1) NOT NULL,
-    del_flag character(1) DEFAULT '0'::bpchar,
+    status CHAR(1) NOT NULL,
+    del_flag CHAR(1) DEFAULT '0',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT NULL
 );
 -- Name: TABLE sys_role; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_role IS '角色信息表';
@@ -1074,33 +1020,33 @@ COMMENT ON COLUMN sys_role_menu.menu_id IS '菜单ID';
 CREATE TABLE sys_social (
     id bigint NOT NULL,
     user_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
-    auth_id character varying(255) NOT NULL,
-    source character varying(255) NOT NULL,
-    open_id character varying(255) DEFAULT NULL::character varying,
-    user_name character varying(30) NOT NULL,
-    nick_name character varying(30) DEFAULT ''::character varying,
-    email character varying(255) DEFAULT ''::character varying,
-    avatar character varying(500) DEFAULT ''::character varying,
-    access_token character varying(2000) NOT NULL,
+    tenant_id VARCHAR(20) DEFAULT '000000',
+    auth_id VARCHAR(255) NOT NULL,
+    source VARCHAR(255) NOT NULL,
+    open_id VARCHAR(255) DEFAULT NULL,
+    user_name VARCHAR(30) NOT NULL,
+    nick_name VARCHAR(30) DEFAULT '',
+    email VARCHAR(255) DEFAULT '',
+    avatar VARCHAR(500) DEFAULT '',
+    access_token VARCHAR(2000) NOT NULL,
     expire_in bigint,
-    refresh_token character varying(2000) DEFAULT NULL::character varying,
-    access_code character varying(255) DEFAULT NULL::character varying,
-    union_id character varying(255) DEFAULT NULL::character varying,
-    scope character varying(255) DEFAULT NULL::character varying,
-    token_type character varying(255) DEFAULT NULL::character varying,
-    id_token character varying(2000) DEFAULT NULL::character varying,
-    mac_algorithm character varying(255) DEFAULT NULL::character varying,
-    mac_key character varying(255) DEFAULT NULL::character varying,
-    code character varying(255) DEFAULT NULL::character varying,
-    oauth_token character varying(255) DEFAULT NULL::character varying,
-    oauth_token_secret character varying(255) DEFAULT NULL::character varying,
+    refresh_token VARCHAR(2000) DEFAULT NULL,
+    access_code VARCHAR(255) DEFAULT NULL,
+    union_id VARCHAR(255) DEFAULT NULL,
+    scope VARCHAR(255) DEFAULT NULL,
+    token_type VARCHAR(255) DEFAULT NULL,
+    id_token VARCHAR(2000) DEFAULT NULL,
+    mac_algorithm VARCHAR(255) DEFAULT NULL,
+    mac_key VARCHAR(255) DEFAULT NULL,
+    code VARCHAR(255) DEFAULT NULL,
+    oauth_token VARCHAR(255) DEFAULT NULL,
+    oauth_token_secret VARCHAR(255) DEFAULT NULL,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    del_flag character(1) DEFAULT '0'::bpchar
+    update_time TIMESTAMP,
+    del_flag CHAR(1) DEFAULT '0'
 );
 -- Name: TABLE sys_social; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_social IS '社会化关系表';
@@ -1165,25 +1111,25 @@ COMMENT ON COLUMN sys_social.del_flag IS '删除标志（0代表存在 1代表�
 -- Name: sys_tenant; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_tenant (
     id bigint NOT NULL,
-    tenant_id character varying(20) NOT NULL,
-    contact_user_name character varying(20) DEFAULT NULL::character varying,
-    contact_phone character varying(20) DEFAULT NULL::character varying,
-    company_name character varying(30) DEFAULT NULL::character varying,
-    license_number character varying(30) DEFAULT NULL::character varying,
-    address character varying(200) DEFAULT NULL::character varying,
-    intro character varying(200) DEFAULT NULL::character varying,
-    domain character varying(200) DEFAULT NULL::character varying,
-    remark character varying(200) DEFAULT NULL::character varying,
+    tenant_id VARCHAR(20) NOT NULL,
+    contact_user_name VARCHAR(20) DEFAULT NULL,
+    contact_phone VARCHAR(20) DEFAULT NULL,
+    company_name VARCHAR(30) DEFAULT NULL,
+    license_number VARCHAR(30) DEFAULT NULL,
+    address VARCHAR(200) DEFAULT NULL,
+    intro VARCHAR(200) DEFAULT NULL,
+    domain VARCHAR(200) DEFAULT NULL,
+    remark VARCHAR(200) DEFAULT NULL,
     package_id bigint,
-    expire_time timestamp without time zone,
-    account_count integer DEFAULT '-1'::integer,
-    status character(1) DEFAULT '0'::bpchar,
-    del_flag character(1) DEFAULT '0'::bpchar,
+    expire_time TIMESTAMP,
+    account_count integer DEFAULT '-1',
+    status CHAR(1) DEFAULT '0',
+    del_flag CHAR(1) DEFAULT '0',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone
+    update_time TIMESTAMP
 );
 -- Name: TABLE sys_tenant; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_tenant IS '租户表';
@@ -1226,17 +1172,17 @@ COMMENT ON COLUMN sys_tenant.update_time IS '更新时间';
 -- Name: sys_tenant_package; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_tenant_package (
     package_id bigint NOT NULL,
-    package_name character varying(20) DEFAULT ''::character varying,
-    menu_ids character varying(3000) DEFAULT ''::character varying,
-    remark character varying(200) DEFAULT ''::character varying,
+    package_name VARCHAR(20) DEFAULT '',
+    menu_ids VARCHAR(3000) DEFAULT '',
+    remark VARCHAR(200) DEFAULT '',
     menu_check_strictly boolean DEFAULT true,
-    status character(1) DEFAULT '0'::bpchar,
-    del_flag character(1) DEFAULT '0'::bpchar,
+    status CHAR(1) DEFAULT '0',
+    del_flag CHAR(1) DEFAULT '0',
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone
+    update_time TIMESTAMP
 );
 -- Name: TABLE sys_tenant_package; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_tenant_package IS '租户套餐表';
@@ -1265,26 +1211,26 @@ COMMENT ON COLUMN sys_tenant_package.update_time IS '更新时间';
 -- Name: sys_user; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE sys_user (
     user_id bigint NOT NULL,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
     dept_id bigint,
-    user_name character varying(30) NOT NULL,
-    nick_name character varying(30) NOT NULL,
-    user_type character varying(10) DEFAULT 'sys_user'::character varying,
-    email character varying(50) DEFAULT ''::character varying,
-    phonenumber character varying(11) DEFAULT ''::character varying,
-    sex character(1) DEFAULT '0'::bpchar,
+    user_name VARCHAR(30) NOT NULL,
+    nick_name VARCHAR(30) NOT NULL,
+    user_type VARCHAR(10) DEFAULT 'sys_user',
+    email VARCHAR(50) DEFAULT '',
+    phonenumber VARCHAR(11) DEFAULT '',
+    sex CHAR(1) DEFAULT '0',
     avatar bigint,
-    password character varying(100) DEFAULT ''::character varying,
-    status character(1) DEFAULT '0'::bpchar,
-    del_flag character(1) DEFAULT '0'::bpchar,
-    login_ip character varying(128) DEFAULT ''::character varying,
-    login_date timestamp without time zone,
+    password VARCHAR(100) DEFAULT '',
+    status CHAR(1) DEFAULT '0',
+    del_flag CHAR(1) DEFAULT '0',
+    login_ip VARCHAR(128) DEFAULT '',
+    login_date TIMESTAMP,
     create_dept bigint,
     create_by bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     update_by bigint,
-    update_time timestamp without time zone,
-    remark character varying(500) DEFAULT NULL::character varying
+    update_time TIMESTAMP,
+    remark VARCHAR(500) DEFAULT NULL
 );
 -- Name: TABLE sys_user; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON TABLE sys_user IS '用户信息表';
@@ -1355,17 +1301,17 @@ COMMENT ON COLUMN sys_user_role.role_id IS '角色ID';
 -- Name: test_demo; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE test_demo (
     id bigint,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
     dept_id bigint,
     user_id bigint,
     order_num integer DEFAULT 0,
-    test_key character varying(255),
-    value character varying(255),
+    test_key VARCHAR(255),
+    "value" VARCHAR(255),
     version integer DEFAULT 0,
     create_dept bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     create_by bigint,
-    update_time timestamp without time zone,
+    update_time TIMESTAMP,
     update_by bigint,
     del_flag integer DEFAULT 0
 );
@@ -1383,8 +1329,8 @@ COMMENT ON COLUMN test_demo.user_id IS '用户id';
 COMMENT ON COLUMN test_demo.order_num IS '排序号';
 -- Name: COLUMN test_demo.test_key; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON COLUMN test_demo.test_key IS 'key键';
--- Name: COLUMN test_demo.value; Type: COMMENT; Schema: public; Owner: -
-COMMENT ON COLUMN test_demo.value IS '值';
+-- Name: COLUMN test_demo."value"; Type: COMMENT; Schema: public; Owner: -
+COMMENT ON COLUMN test_demo."value" IS '值';
 -- Name: COLUMN test_demo.version; Type: COMMENT; Schema: public; Owner: -
 COMMENT ON COLUMN test_demo.version IS '版本';
 -- Name: COLUMN test_demo.create_dept; Type: COMMENT; Schema: public; Owner: -
@@ -1402,16 +1348,16 @@ COMMENT ON COLUMN test_demo.del_flag IS '删除标志';
 -- Name: test_tree; Type: TABLE; Schema: public; Owner: -
 CREATE TABLE test_tree (
     id bigint,
-    tenant_id character varying(20) DEFAULT '000000'::character varying,
+    tenant_id VARCHAR(20) DEFAULT '000000',
     parent_id bigint DEFAULT 0,
     dept_id bigint,
     user_id bigint,
-    tree_name character varying(255),
+    tree_name VARCHAR(255),
     version integer DEFAULT 0,
     create_dept bigint,
-    create_time timestamp without time zone,
+    create_time TIMESTAMP,
     create_by bigint,
-    update_time timestamp without time zone,
+    update_time TIMESTAMP,
     update_by bigint,
     del_flag integer DEFAULT 0
 );
@@ -108316,7 +108262,7 @@ INSERT INTO sys_dict_data VALUES (10025, '000000', 12, '艺术学', '艺术学',
 INSERT INTO sys_dict_data VALUES (10026, '000000', 1, '冲', '冲', 'gaokao_recommend_type', '', 'primary', 'N', 103, 1, '2026-05-11 07:02:18.307108', NULL, NULL, '冲：录取概率30%-50%');
 INSERT INTO sys_dict_data VALUES (10027, '000000', 2, '稳', '稳', 'gaokao_recommend_type', '', 'success', 'Y', 103, 1, '2026-05-11 07:02:18.307108', NULL, NULL, '稳：录取概率50%-80%');
 INSERT INTO sys_dict_data VALUES (10028, '000000', 3, '保', '保', 'gaokao_recommend_type', '', 'warning', 'N', 103, 1, '2026-05-11 07:02:18.307108', NULL, NULL, '保：录取概率80%以上');
-INSERT INTO sys_dict_data VALUES (10029, '000000', 1, '年份', 'year', 'gaokao_analysis_dimension', '', '', 'Y', 103, 1, '2026-05-11 07:02:18.309048', NULL, NULL, '按年份分析');
+INSERT INTO sys_dict_data VALUES (10029, '000000', 1, '年份', '"year"', 'gaokao_analysis_dimension', '', '', 'Y', 103, 1, '2026-05-11 07:02:18.309048', NULL, NULL, '按年份分析');
 INSERT INTO sys_dict_data VALUES (10030, '000000', 2, '批次', 'batch', 'gaokao_analysis_dimension', '', '', 'N', 103, 1, '2026-05-11 07:02:18.309048', NULL, NULL, '按批次分析');
 INSERT INTO sys_dict_data VALUES (10031, '000000', 3, '科类', 'category', 'gaokao_analysis_dimension', '', '', 'N', 103, 1, '2026-05-11 07:02:18.309048', NULL, NULL, '按科类分析');
 INSERT INTO sys_dict_data VALUES (10032, '000000', 4, '院校', 'university', 'gaokao_analysis_dimension', '', '', 'N', 103, 1, '2026-05-11 07:02:18.309048', NULL, NULL, '按院校分析');
@@ -108688,6 +108634,42 @@ INSERT INTO sys_role_menu VALUES (4, 1508);
 INSERT INTO sys_role_menu VALUES (4, 1509);
 INSERT INTO sys_role_menu VALUES (4, 1510);
 INSERT INTO sys_role_menu VALUES (4, 1511);
+-- 分析推荐模块 分配给普通用户角色（test/666666, test1/666666）
+INSERT INTO sys_role_menu VALUES (3, 30000);
+INSERT INTO sys_role_menu VALUES (4, 30000);
+INSERT INTO sys_role_menu VALUES (3, 30007);
+INSERT INTO sys_role_menu VALUES (3, 30008);
+INSERT INTO sys_role_menu VALUES (3, 30009);
+INSERT INTO sys_role_menu VALUES (3, 30010);
+INSERT INTO sys_role_menu VALUES (3, 30011);
+INSERT INTO sys_role_menu VALUES (3, 30016);
+INSERT INTO sys_role_menu VALUES (3, 30017);
+INSERT INTO sys_role_menu VALUES (3, 30131);
+INSERT INTO sys_role_menu VALUES (3, 30132);
+INSERT INTO sys_role_menu VALUES (3, 30133);
+INSERT INTO sys_role_menu VALUES (3, 30134);
+INSERT INTO sys_role_menu VALUES (3, 30135);
+INSERT INTO sys_role_menu VALUES (3, 30136);
+INSERT INTO sys_role_menu VALUES (4, 30007);
+INSERT INTO sys_role_menu VALUES (4, 30008);
+INSERT INTO sys_role_menu VALUES (4, 30009);
+INSERT INTO sys_role_menu VALUES (4, 30010);
+INSERT INTO sys_role_menu VALUES (4, 30011);
+INSERT INTO sys_role_menu VALUES (4, 30016);
+INSERT INTO sys_role_menu VALUES (4, 30017);
+INSERT INTO sys_role_menu VALUES (4, 30131);
+INSERT INTO sys_role_menu VALUES (4, 30132);
+INSERT INTO sys_role_menu VALUES (4, 30133);
+INSERT INTO sys_role_menu VALUES (4, 30134);
+INSERT INTO sys_role_menu VALUES (4, 30135);
+INSERT INTO sys_role_menu VALUES (4, 30136);
+-- 分数分布查询/分数排位查询页面需要调用一分一段表API (gaokao:score:list)
+INSERT INTO sys_role_menu VALUES (3, 30001);
+INSERT INTO sys_role_menu VALUES (3, 30005);
+INSERT INTO sys_role_menu VALUES (3, 30119);
+INSERT INTO sys_role_menu VALUES (4, 30001);
+INSERT INTO sys_role_menu VALUES (4, 30005);
+INSERT INTO sys_role_menu VALUES (4, 30119);
 -- Data for Name: sys_social; Type: TABLE DATA; Schema: public; Owner: -
 -- Data for Name: sys_tenant; Type: TABLE DATA; Schema: public; Owner: -
 INSERT INTO sys_tenant VALUES (1, '000000', '管理组', '15888888888', 'XXX有限公司', NULL, NULL, '多租户通用后台管理管理系统', NULL, NULL, NULL, NULL, -1, '0', '0', 103, 1, '2026-05-11 07:02:16.129725', NULL, NULL);
@@ -108766,217 +108748,217 @@ INSERT INTO test_tree VALUES (13, '000000', 10, 108, 3, '子节点99', 0, 103, '
 -- Name: gaokao_volunteer_detail_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 -- Name: gaokao_volunteer_plan_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 -- Name: gaokao_admission_data gaokao_admission_data_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_admission_data
+ALTER TABLE gaokao_admission_data
     ADD CONSTRAINT gaokao_admission_data_pkey PRIMARY KEY (id);
 -- Name: gaokao_featured_major gaokao_featured_major_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_featured_major
+ALTER TABLE gaokao_featured_major
     ADD CONSTRAINT gaokao_featured_major_pkey PRIMARY KEY (id);
 -- Name: gaokao_major_group gaokao_major_group_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_major_group
+ALTER TABLE gaokao_major_group
     ADD CONSTRAINT gaokao_major_group_pkey PRIMARY KEY (id);
 -- Name: gaokao_major_info gaokao_major_info_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_major_info
+ALTER TABLE gaokao_major_info
     ADD CONSTRAINT gaokao_major_info_pkey PRIMARY KEY (id);
 -- Name: gaokao_score_distribution gaokao_score_distribution_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_score_distribution
+ALTER TABLE gaokao_score_distribution
     ADD CONSTRAINT gaokao_score_distribution_pkey PRIMARY KEY (id);
 -- Name: gaokao_university_info gaokao_university_info_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_university_info
+ALTER TABLE gaokao_university_info
     ADD CONSTRAINT gaokao_university_info_pkey PRIMARY KEY (id);
 -- Name: gaokao_user_preference gaokao_user_preference_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_user_preference
+ALTER TABLE gaokao_user_preference
     ADD CONSTRAINT gaokao_user_preference_pkey PRIMARY KEY (id);
 -- Name: gaokao_volunteer_detail gaokao_volunteer_detail_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_volunteer_detail
+ALTER TABLE gaokao_volunteer_detail
     ADD CONSTRAINT gaokao_volunteer_detail_pkey PRIMARY KEY (id);
 -- Name: gaokao_volunteer_plan gaokao_volunteer_plan_pkey; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gaokao_volunteer_plan
+ALTER TABLE gaokao_volunteer_plan
     ADD CONSTRAINT gaokao_volunteer_plan_pkey PRIMARY KEY (id);
 -- Name: gen_table_column gen_table_column_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gen_table_column
+ALTER TABLE gen_table_column
     ADD CONSTRAINT gen_table_column_pk PRIMARY KEY (column_id);
 -- Name: gen_table gen_table_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY gen_table
+ALTER TABLE gen_table
     ADD CONSTRAINT gen_table_pk PRIMARY KEY (table_id);
 -- Name: sys_social pk_sys_social; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_social
+ALTER TABLE sys_social
     ADD CONSTRAINT pk_sys_social PRIMARY KEY (id);
 -- Name: sys_tenant pk_sys_tenant; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_tenant
+ALTER TABLE sys_tenant
     ADD CONSTRAINT pk_sys_tenant PRIMARY KEY (id);
 -- Name: sys_tenant_package pk_sys_tenant_package; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_tenant_package
+ALTER TABLE sys_tenant_package
     ADD CONSTRAINT pk_sys_tenant_package PRIMARY KEY (package_id);
 -- Name: sys_client sys_client_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_client
+ALTER TABLE sys_client
     ADD CONSTRAINT sys_client_pk PRIMARY KEY (id);
 -- Name: sys_config sys_config_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_config
+ALTER TABLE sys_config
     ADD CONSTRAINT sys_config_pk PRIMARY KEY (config_id);
 -- Name: sys_dept sys_dept_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_dept
+ALTER TABLE sys_dept
     ADD CONSTRAINT sys_dept_pk PRIMARY KEY (dept_id);
 -- Name: sys_dict_data sys_dict_data_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_dict_data
+ALTER TABLE sys_dict_data
     ADD CONSTRAINT sys_dict_data_pk PRIMARY KEY (dict_code);
 -- Name: sys_dict_type sys_dict_type_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_dict_type
+ALTER TABLE sys_dict_type
     ADD CONSTRAINT sys_dict_type_pk PRIMARY KEY (dict_id);
 -- Name: sys_logininfor sys_logininfor_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_logininfor
+ALTER TABLE sys_logininfor
     ADD CONSTRAINT sys_logininfor_pk PRIMARY KEY (info_id);
 -- Name: sys_menu sys_menu_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_menu
+ALTER TABLE sys_menu
     ADD CONSTRAINT sys_menu_pk PRIMARY KEY (menu_id);
 -- Name: sys_notice sys_notice_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_notice
+ALTER TABLE sys_notice
     ADD CONSTRAINT sys_notice_pk PRIMARY KEY (notice_id);
 -- Name: sys_oper_log sys_oper_log_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_oper_log
+ALTER TABLE sys_oper_log
     ADD CONSTRAINT sys_oper_log_pk PRIMARY KEY (oper_id);
 -- Name: sys_oss_config sys_oss_config_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_oss_config
+ALTER TABLE sys_oss_config
     ADD CONSTRAINT sys_oss_config_pk PRIMARY KEY (oss_config_id);
 -- Name: sys_oss sys_oss_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_oss
+ALTER TABLE sys_oss
     ADD CONSTRAINT sys_oss_pk PRIMARY KEY (oss_id);
 -- Name: sys_post sys_post_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_post
+ALTER TABLE sys_post
     ADD CONSTRAINT sys_post_pk PRIMARY KEY (post_id);
 -- Name: sys_role_dept sys_role_dept_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_role_dept
+ALTER TABLE sys_role_dept
     ADD CONSTRAINT sys_role_dept_pk PRIMARY KEY (role_id, dept_id);
 -- Name: sys_role_menu sys_role_menu_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_role_menu
+ALTER TABLE sys_role_menu
     ADD CONSTRAINT sys_role_menu_pk PRIMARY KEY (role_id, menu_id);
 -- Name: sys_role sys_role_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_role
+ALTER TABLE sys_role
     ADD CONSTRAINT sys_role_pk PRIMARY KEY (role_id);
 -- Name: sys_user sys_user_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_user
+ALTER TABLE sys_user
     ADD CONSTRAINT sys_user_pk PRIMARY KEY (user_id);
 -- Name: sys_user_post sys_user_post_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_user_post
+ALTER TABLE sys_user_post
     ADD CONSTRAINT sys_user_post_pk PRIMARY KEY (user_id, post_id);
 -- Name: sys_user_role sys_user_role_pk; Type: CONSTRAINT; Schema: public; Owner: -
-ALTER TABLE ONLY sys_user_role
+ALTER TABLE sys_user_role
     ADD CONSTRAINT sys_user_role_pk PRIMARY KEY (user_id, role_id);
 -- Name: idx_admission_avg_score; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_avg_score ON gaokao_admission_data USING btree (avg_score DESC);
+CREATE INDEX idx_admission_avg_score ON gaokao_admission_data  (avg_score DESC);
 -- Name: idx_admission_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_category ON gaokao_admission_data USING btree (category);
+CREATE INDEX idx_admission_category ON gaokao_admission_data  (category);
 -- Name: idx_admission_min_ranking; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_min_ranking ON gaokao_admission_data USING btree (min_ranking);
+CREATE INDEX idx_admission_min_ranking ON gaokao_admission_data  (min_ranking);
 -- Name: idx_admission_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_tenant ON gaokao_admission_data USING btree (tenant_id);
+CREATE INDEX idx_admission_tenant ON gaokao_admission_data  (tenant_id);
 -- Name: idx_admission_univ; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_univ ON gaokao_admission_data USING btree (university_code);
+CREATE INDEX idx_admission_univ ON gaokao_admission_data  (university_code);
 -- Name: idx_admission_university; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_university ON gaokao_admission_data USING btree (university_code);
+CREATE INDEX idx_admission_university ON gaokao_admission_data  (university_code);
 -- Name: idx_admission_year; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_year ON gaokao_admission_data USING btree (year);
+CREATE INDEX idx_admission_year ON gaokao_admission_data  ("year");
 -- Name: idx_admission_year_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_admission_year_category ON gaokao_admission_data USING btree (year, category);
+CREATE INDEX idx_admission_year_category ON gaokao_admission_data  ("year", category);
+-- Name: idx_admission_cat_batch_score; Type: INDEX; Schema: public; Owner: -
+CREATE INDEX idx_admission_cat_batch_score ON gaokao_admission_data  (category, batch, min_score);
+-- Name: idx_admission_code_group; Type: INDEX; Schema: public; Owner: -
+CREATE INDEX idx_admission_code_group ON gaokao_admission_data  (university_code, major_group_code);
 -- Name: idx_featured_major; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_featured_major ON gaokao_featured_major USING btree (major_name);
+CREATE INDEX idx_featured_major ON gaokao_featured_major  (major_name);
 -- Name: idx_featured_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_featured_tenant ON gaokao_featured_major USING btree (tenant_id);
+CREATE INDEX idx_featured_tenant ON gaokao_featured_major  (tenant_id);
 -- Name: idx_featured_university; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_featured_university ON gaokao_featured_major USING btree (university_name);
+CREATE INDEX idx_featured_university ON gaokao_featured_major  (university_name);
+-- Name: idx_fm_univ_name_major; Type: INDEX; Schema: public; Owner: -
+CREATE INDEX idx_fm_univ_name_major ON gaokao_featured_major  (university_name, major_name);
 -- Name: idx_major_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_category ON gaokao_major_info USING btree (category);
+CREATE INDEX idx_major_category ON gaokao_major_info  (category);
 -- Name: idx_major_code; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_code ON gaokao_major_info USING btree (major_code);
+CREATE INDEX idx_major_code ON gaokao_major_info  (major_code);
 -- Name: idx_major_group_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_group_category ON gaokao_major_group USING btree (category);
+CREATE INDEX idx_major_group_category ON gaokao_major_group  (category);
 -- Name: idx_major_group_code; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_group_code ON gaokao_major_group USING btree (major_group_code);
+CREATE INDEX idx_major_group_code ON gaokao_major_group  (major_group_code);
 -- Name: idx_major_group_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_group_tenant ON gaokao_major_group USING btree (tenant_id);
+CREATE INDEX idx_major_group_tenant ON gaokao_major_group  (tenant_id);
 -- Name: idx_major_group_university; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_group_university ON gaokao_major_group USING btree (university_code);
+CREATE INDEX idx_major_group_university ON gaokao_major_group  (university_code);
 -- Name: idx_major_group_year; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_group_year ON gaokao_major_group USING btree (year);
+CREATE INDEX idx_major_group_year ON gaokao_major_group  ("year");
+-- Name: idx_mg_univ_name_major; Type: INDEX; Schema: public; Owner: -
+CREATE INDEX idx_mg_univ_name_major ON gaokao_major_group  (university_name, major_name);
 -- Name: idx_major_name; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_name ON gaokao_major_info USING btree (major_name);
+CREATE INDEX idx_major_name ON gaokao_major_info  (major_name);
 -- Name: idx_major_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_major_tenant ON gaokao_major_info USING btree (tenant_id);
+CREATE INDEX idx_major_tenant ON gaokao_major_info  (tenant_id);
 -- Name: idx_mv_hotspot_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_hotspot_category ON mv_major_hotspot USING btree (category);
 -- Name: idx_mv_hotspot_rank; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_hotspot_rank ON mv_major_hotspot USING btree (hot_rank);
 -- Name: idx_mv_hotspot_year; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_hotspot_year ON mv_major_hotspot USING btree (year);
 -- Name: idx_mv_trend_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_trend_category ON mv_admission_trend USING btree (category);
 -- Name: idx_mv_trend_univ; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_trend_univ ON mv_admission_trend USING btree (university_code);
 -- Name: idx_mv_trend_year; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_trend_year ON mv_admission_trend USING btree (year);
 -- Name: idx_mv_univ_rank; Type: INDEX; Schema: public; Owner: -
-CREATE UNIQUE INDEX idx_mv_univ_rank ON mv_university_ranking USING btree (university_code, category, year);
 -- Name: idx_mv_univ_rank_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_univ_rank_category ON mv_university_ranking USING btree (category);
 -- Name: idx_mv_univ_rank_score; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_univ_rank_score ON mv_university_ranking USING btree (avg_score DESC);
 -- Name: idx_mv_univ_rank_year; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_mv_univ_rank_year ON mv_university_ranking USING btree (year);
 -- Name: idx_score_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_score_category ON gaokao_score_distribution USING btree (category);
+CREATE INDEX idx_score_category ON gaokao_score_distribution  (category);
 -- Name: idx_score_score; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_score_score ON gaokao_score_distribution USING btree (score);
+CREATE INDEX idx_score_score ON gaokao_score_distribution  (score);
 -- Name: idx_score_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_score_tenant ON gaokao_score_distribution USING btree (tenant_id);
+CREATE INDEX idx_score_tenant ON gaokao_score_distribution  (tenant_id);
 -- Name: idx_score_year; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_score_year ON gaokao_score_distribution USING btree (year);
+CREATE INDEX idx_score_year ON gaokao_score_distribution  ("year");
 -- Name: idx_score_year_category; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_score_year_category ON gaokao_score_distribution USING btree (year, category);
+CREATE INDEX idx_score_year_category ON gaokao_score_distribution  ("year", category);
 -- Name: idx_sys_logininfor_lt; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_sys_logininfor_lt ON sys_logininfor USING btree (login_time);
+CREATE INDEX idx_sys_logininfor_lt ON sys_logininfor  (login_time);
 -- Name: idx_sys_logininfor_s; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_sys_logininfor_s ON sys_logininfor USING btree (status);
+CREATE INDEX idx_sys_logininfor_s ON sys_logininfor  (status);
 -- Name: idx_sys_oper_log_bt; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_sys_oper_log_bt ON sys_oper_log USING btree (business_type);
+CREATE INDEX idx_sys_oper_log_bt ON sys_oper_log  (business_type);
 -- Name: idx_sys_oper_log_ot; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_sys_oper_log_ot ON sys_oper_log USING btree (oper_time);
+CREATE INDEX idx_sys_oper_log_ot ON sys_oper_log  (oper_time);
 -- Name: idx_sys_oper_log_s; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_sys_oper_log_s ON sys_oper_log USING btree (status);
+CREATE INDEX idx_sys_oper_log_s ON sys_oper_log  (status);
 -- Name: idx_univ_211; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_univ_211 ON gaokao_university_info USING btree (is_211) WHERE (is_211 = true);
+CREATE INDEX idx_univ_211 ON gaokao_university_info  (is_211);
 -- Name: idx_univ_985; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_univ_985 ON gaokao_university_info USING btree (is_985) WHERE (is_985 = true);
+CREATE INDEX idx_univ_985 ON gaokao_university_info  (is_985);
 -- Name: idx_univ_double; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_univ_double ON gaokao_university_info USING btree (is_double_first_class) WHERE (is_double_first_class = true);
+CREATE INDEX idx_univ_double ON gaokao_university_info  (is_double_first_class);
 -- Name: idx_univ_level; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_univ_level ON gaokao_university_info USING btree (level);
+CREATE INDEX idx_univ_level ON gaokao_university_info  (level);
 -- Name: idx_univ_province; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_univ_province ON gaokao_university_info USING btree (province);
+CREATE INDEX idx_univ_province ON gaokao_university_info  (province);
 -- Name: idx_university_code; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_university_code ON gaokao_university_info USING btree (university_code);
+CREATE INDEX idx_university_code ON gaokao_university_info  (university_code);
 -- Name: idx_university_name; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_university_name ON gaokao_university_info USING btree (university_name);
+CREATE INDEX idx_university_name ON gaokao_university_info  (university_name);
 -- Name: idx_university_province; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_university_province ON gaokao_university_info USING btree (province);
+CREATE INDEX idx_university_province ON gaokao_university_info  (province);
 -- Name: idx_university_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_university_tenant ON gaokao_university_info USING btree (tenant_id);
+CREATE INDEX idx_university_tenant ON gaokao_university_info  (tenant_id);
+-- Name: short_code column; Type: ALTER TABLE;
+ALTER TABLE gaokao_university_info ADD COLUMN IF NOT EXISTS short_code VARCHAR(5);
+UPDATE gaokao_university_info SET short_code = RIGHT(university_code, 5);
+-- Name: idx_uni_short_code; Type: INDEX; Schema: public; Owner: -
+CREATE INDEX IF NOT EXISTS idx_uni_short_code ON gaokao_university_info  (short_code);
 -- Name: idx_user_preference_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_user_preference_tenant ON gaokao_user_preference USING btree (tenant_id);
+CREATE INDEX idx_user_preference_tenant ON gaokao_user_preference  (tenant_id);
 -- Name: idx_user_preference_user; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_user_preference_user ON gaokao_user_preference USING btree (user_id);
+CREATE INDEX idx_user_preference_user ON gaokao_user_preference  (user_id);
 -- Name: idx_volunteer_detail_plan; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_volunteer_detail_plan ON gaokao_volunteer_detail USING btree (plan_id);
+CREATE INDEX idx_volunteer_detail_plan ON gaokao_volunteer_detail  (plan_id);
 -- Name: idx_volunteer_detail_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_volunteer_detail_tenant ON gaokao_volunteer_detail USING btree (tenant_id);
+CREATE INDEX idx_volunteer_detail_tenant ON gaokao_volunteer_detail  (tenant_id);
 -- Name: idx_volunteer_plan_tenant; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_volunteer_plan_tenant ON gaokao_volunteer_plan USING btree (tenant_id);
+CREATE INDEX idx_volunteer_plan_tenant ON gaokao_volunteer_plan  (tenant_id);
 -- Name: idx_volunteer_plan_user; Type: INDEX; Schema: public; Owner: -
-CREATE INDEX idx_volunteer_plan_user ON gaokao_volunteer_plan USING btree (user_id);
+CREATE INDEX idx_volunteer_plan_user ON gaokao_volunteer_plan  (user_id);
 -- Name: sys_dict_type_index1; Type: INDEX; Schema: public; Owner: -
-CREATE UNIQUE INDEX sys_dict_type_index1 ON sys_dict_type USING btree (tenant_id, dict_type);
+CREATE UNIQUE INDEX sys_dict_type_index1 ON sys_dict_type  (tenant_id, dict_type);
 -- Name: mv_admission_trend; Type: MATERIALIZED VIEW DATA; Schema: public; Owner: -
-REFRESH MATERIALIZED VIEW mv_admission_trend;
 -- Name: mv_major_hotspot; Type: MATERIALIZED VIEW DATA; Schema: public; Owner: -
-REFRESH MATERIALIZED VIEW mv_major_hotspot;
 -- Name: mv_university_ranking; Type: MATERIALIZED VIEW DATA; Schema: public; Owner: -
-REFRESH MATERIALIZED VIEW mv_university_ranking;
 -- PostgreSQL database dump complete

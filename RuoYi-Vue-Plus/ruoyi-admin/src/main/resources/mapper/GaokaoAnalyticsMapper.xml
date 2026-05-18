@@ -96,80 +96,91 @@
     </select>
 
     <select id="selectVolunteerRecommend" resultMap="VolunteerRecommendResultMap">
-        WITH subject_info AS (
-            SELECT DISTINCT ON (year, university_code, major_group_code, category)
-                year, university_code, major_group_code, category,
+        SELECT * FROM (
+            SELECT
+                university_code,
+                university_name,
+                major_group_code,
+                major_name,
+                admission_score,
+                admission_rank,
+                year,
+                level,
+                type,
+                province,
+                city,
+                is_985,
+                is_211,
+                is_double_first_class,
+                is_national_feature,
                 subject_requirement,
-                major_name
-            FROM gaokao_major_group
-            WHERE major_name IS NOT NULL
-        ),
-        latest_data AS (
-            SELECT
-                ad.university_code,
-                ad.university_name,
-                ad.major_group_code,
-                si.major_name,
-                ad.min_score as admission_score,
-                ad.min_ranking as admission_rank,
-                ad.year,
-                ui.level,
-                ui.type,
-                ui.province,
-                ui.city,
-                ui.is_985,
-                ui.is_211,
-                ui.is_double_first_class,
-                CASE WHEN EXISTS (
-                    SELECT 1 FROM gaokao_major_group mg
-                    JOIN gaokao_featured_major fm2 ON mg.university_name = fm2.university_name
-                        AND mg.major_name = fm2.major_name
-                    WHERE mg.university_code = ad.university_code
-                    AND mg.major_group_code = ad.major_group_code
-                    AND mg.category = ad.category
-                    AND mg.year = ad.year
-                ) THEN true ELSE false END as is_national_feature,
-                si.subject_requirement,
-                ROW_NUMBER() OVER (
-                    PARTITION BY ad.university_code, ad.major_group_code, ad.category
-                    ORDER BY ad.year DESC
-                ) as rn
-            FROM gaokao_admission_data ad
-            LEFT JOIN gaokao_university_info ui ON RIGHT(ui.university_code, 5) = ad.university_code
-            LEFT JOIN subject_info si ON ad.year = si.year
-                AND ad.university_code = si.university_code
-                AND ad.major_group_code = si.major_group_code
-                AND ad.category = si.category
-            WHERE ad.category = #{category}
-            AND ad.batch = #{batch}
-            AND ad.min_score BETWEEN #{minScore} AND #{maxScore}
-            <if test="filterProvince != null and filterProvince != ''">
-                AND ui.province = #{filterProvince}
-            </if>
-            <if test="prefer985 != null and prefer985">
-                AND ui.is_985 = true
-            </if>
-            <if test="prefer211 != null and prefer211">
-                AND ui.is_211 = true
-            </if>
-            <if test="preferDoubleFirstClass != null and preferDoubleFirstClass">
-                AND ui.is_double_first_class = true
-            </if>
-            <if test="filter985Only != null and filter985Only">
-                AND ui.is_985 = true
-            </if>
-            <if test="filter211Only != null and filter211Only">
-                AND ui.is_211 = true
-            </if>
-        ),
-        scored_data AS (
-            SELECT
-                *,
                 #{userScore} - admission_score as score_diff
-            FROM latest_data
+            FROM (
+                SELECT
+                    ad.university_code,
+                    ad.university_name,
+                    ad.major_group_code,
+                    (SELECT MAX(mg.major_name) FROM gaokao_major_group mg
+                     WHERE mg."year" = ad."year"
+                     AND mg.university_code = ad.university_code
+                     AND mg.major_group_code = ad.major_group_code
+                     AND mg.category = ad.category
+                     AND mg.major_name IS NOT NULL) as major_name,
+                    ad.min_score as admission_score,
+                    ad.min_ranking as admission_rank,
+                    ad.year,
+                    ui.level,
+                    ui.type,
+                    ui.province,
+                    ui.city,
+                    ui.is_985,
+                    ui.is_211,
+                    ui.is_double_first_class,
+                    CASE WHEN EXISTS (
+                        SELECT 1 FROM gaokao_major_group mg2
+                        JOIN gaokao_featured_major fm ON mg2.university_name = fm.university_name
+                            AND mg2.major_name = fm.major_name
+                        WHERE mg2.university_code = ad.university_code
+                        AND mg2.major_group_code = ad.major_group_code
+                        AND mg2.category = ad.category
+                        AND mg2."year" = ad."year"
+                    ) THEN true ELSE false END as is_national_feature,
+                    (SELECT MAX(mg3.subject_requirement) FROM gaokao_major_group mg3
+                     WHERE mg3."year" = ad."year"
+                     AND mg3.university_code = ad.university_code
+                     AND mg3.major_group_code = ad.major_group_code
+                     AND mg3.category = ad.category
+                     AND mg3.subject_requirement IS NOT NULL) as subject_requirement,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY ad.university_code, ad.major_group_code, ad.category
+                        ORDER BY ad.year DESC
+                    ) as rn
+                FROM gaokao_admission_data ad
+                LEFT JOIN gaokao_university_info ui ON ui.short_code = ad.university_code
+                WHERE ad.category = #{category}
+                AND ad.batch = #{batch}
+                AND ad.min_score BETWEEN #{minScore} AND #{maxScore}
+                <if test="filterProvince != null and filterProvince != ''">
+                    AND ui.province = #{filterProvince}
+                </if>
+                <if test="prefer985 != null and prefer985">
+                    AND ui.is_985 = true
+                </if>
+                <if test="prefer211 != null and prefer211">
+                    AND ui.is_211 = true
+                </if>
+                <if test="preferDoubleFirstClass != null and preferDoubleFirstClass">
+                    AND ui.is_double_first_class = true
+                </if>
+                <if test="filter985Only != null and filter985Only">
+                    AND ui.is_985 = true
+                </if>
+                <if test="filter211Only != null and filter211Only">
+                    AND ui.is_211 = true
+                </if>
+            ) t
             WHERE rn = 1
-        )
-        SELECT * FROM scored_data ORDER BY admission_score DESC
+        ) scored ORDER BY admission_score DESC
     </select>
 
     <select id="selectAdmissionStability" resultType="java.util.Map">
@@ -205,7 +216,7 @@
             MAX(ad.min_score) as max_score,
             COUNT(*) as record_count
         FROM gaokao_university_info ui
-        INNER JOIN gaokao_admission_data ad ON RIGHT(ui.university_code, 5) = ad.university_code
+        INNER JOIN gaokao_admission_data ad ON ui.short_code = ad.university_code
         WHERE ad.category = #{category}
         AND ad.year = #{year}
         AND ui.level = '本科'
@@ -262,6 +273,16 @@
              WHERE score &lt;= #{score} ORDER BY score DESC LIMIT 1) as estimated_rank,
             (SELECT COUNT(*) FROM score_data WHERE score &gt;= #{score}) as higher_count,
             (SELECT COUNT(*) FROM score_data WHERE score &lt; #{score}) as lower_count
+    </select>
+
+    <select id="selectUserRank" resultType="java.util.Map">
+        SELECT
+            score,
+            bachelor_cumulative as estimated_rank
+        FROM gaokao_score_distribution
+        WHERE year = (SELECT MAX(year) FROM gaokao_score_distribution WHERE category = #{category})
+        AND category = #{category}
+        AND score = #{score}
     </select>
 
 </mapper>
